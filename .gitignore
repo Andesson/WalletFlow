@@ -19,3 +19,4 @@ obj/
 
 # Docker
 **/docker-compose.override.yml
+/WalletFlow.sln

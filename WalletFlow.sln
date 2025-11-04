@@ -19,7 +19,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{02EA681E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.UnitTests", "WalletFlow.UnitTests\WalletFlow.UnitTests.csproj", "{F0ED0AE0-C4D5-4889-A9C5-713EFD50FC2C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "build", "build", "{B0879232-49ED-4C3E-9219-4C74E0585319}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "build", "build", "{DCC1033C-BC53-4D40-BEE2-0FF10F5C6390}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docker", "docker", "{3A397221-EB06-473B-A2D3-3FA0C9C32827}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -114,5 +119,9 @@ Global
 		{505F84A0-3536-4315-B067-5A4417592A45} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{D92F96C6-F15D-4CC0-B101-E64EAC6D5D81} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{F0ED0AE0-C4D5-4889-A9C5-713EFD50FC2C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{3A397221-EB06-473B-A2D3-3FA0C9C32827} = {DCC1033C-BC53-4D40-BEE2-0FF10F5C6390}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1C21CA80-1060-48C1-864B-23AD189699A6}
 	EndGlobalSection
 EndGlobal
