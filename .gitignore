@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+.vscode/
+bin/
+obj/
+*.user
+*.suo
+
+# Build
+/build/
+**/bin/
+**/obj/
+
+# Sistema
+.env
+.env.*
+*.db
+*.log
+
+# Docker
+**/docker-compose.override.yml

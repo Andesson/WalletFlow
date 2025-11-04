@@ -1,0 +1,19 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using FluentValidation;
+using WalletFlow.Application.Validators;
+
+namespace WalletFlow.Application
+{
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+        {
+            services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
+
+            //services.AddScoped<ITransactionService, TransactionService>();
+            services.AddScoped<TransactionValidator>();
+
+            return services;
+        }
+    }
+}
