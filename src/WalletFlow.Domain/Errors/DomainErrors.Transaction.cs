@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace WalletFlow.Domain.Errors
 {
     public sealed class TrasactionErrors : DomainError
@@ -12,5 +7,9 @@ namespace WalletFlow.Domain.Errors
             : base(code, message) { }
         public static readonly TrasactionErrors ReleaseDateFuture =
             new("Movie.ReleaseDateFuture", "A data de lançamento não pode ser no futuro.");
+        public static readonly TrasactionErrors NotExists =
+            new("Transaction.NotExists", "A transação não existe.");
+        public static readonly TrasactionErrors NotCreated =
+            new("Transaction.NotCreated", "Erro ao salvar Transação");
     }
 }

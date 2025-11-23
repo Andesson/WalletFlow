@@ -1,43 +1,50 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+using WalletFlow.Application.Interfaces;
+using WalletFlow.Application.Services.Transactions.DTO;
 
 namespace WalletFlow.API.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class TransactionController : ControllerBase
     {
-        // GET: api/<TransactionController>
-        [HttpGet]
-        public IEnumerable<string> Get()
+        private readonly ITransactionService _service;
+
+        public TransactionController(ITransactionService service)
         {
-            return new string[] { "value1", "value2" };
+            _service = service;
         }
 
-        // GET api/<TransactionController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        [HttpGet("{userId:guid}")]
+        public async Task<IActionResult> GetAll(Guid userId)
+            => Ok(await _service.GetAllAsync(userId));
+
+        [HttpGet("details/{id:guid}")]
+        public async Task<IActionResult> GetById(Guid id)
         {
-            return "value";
+            var transaction = await _service.GetByIdAsync(id);
+            return transaction == null ? NotFound() : Ok(transaction);
         }
 
-        // POST api/<TransactionController>
         [HttpPost]
-        public void Post([FromBody] string value)
+        public async Task<IActionResult> Create([FromBody] TransactionCreateDto dto)
         {
+            await _service.AddAsync(dto);
+            return Created();
         }
 
-        // PUT api/<TransactionController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        [HttpPut("{id:guid}")]
+        public async Task<IActionResult> Update(Guid id, [FromBody] TransactionCreateDto dto)
         {
+            await _service.UpdateAsync(id, dto);
+            return Ok("Transação atualizada com sucesso.");
         }
 
-        // DELETE api/<TransactionController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Delete(Guid id)
         {
+            await _service.DeleteAsync(id);
+            return Ok("Transação excluída com sucesso.");
         }
     }
 }

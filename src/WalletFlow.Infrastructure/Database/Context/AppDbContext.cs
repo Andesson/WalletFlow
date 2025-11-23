@@ -11,7 +11,7 @@ namespace WalletFlow.Infrastructure.Database.Context
         {
         }
 
-        public DbSet<Transaction> Transaction { get; set; }
+        public DbSet<Transaction> Transactions => Set<Transaction>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
