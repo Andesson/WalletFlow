@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using WalletFlow.Domain.Interfaces;
 using WalletFlow.Infrastructure.Database.Context;
 using WalletFlow.Infrastructure.Database.Repositorys;
+using WalletFlow.Infra.Repositories;
 
 namespace WalletFlow.Infrastructure
 {
@@ -18,6 +19,7 @@ namespace WalletFlow.Infrastructure
                 )
             );
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<ITransactionRepository, TransactionRepository>();
             //services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
             return services;
