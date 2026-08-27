@@ -1,10 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using FluentValidation;
-using WalletFlow.Application.Interfaces;
-using WalletFlow.Application.Services.Transactions;
-using WalletFlow.Application.Validators;
-
-namespace WalletFlow.Application
+﻿namespace WalletFlow.Application
 {
     public static class DependencyInjection
     {

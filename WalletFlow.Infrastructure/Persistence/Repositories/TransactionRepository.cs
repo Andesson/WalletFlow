@@ -1,9 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WalletFlow.Domain.Entities;
-using WalletFlow.Domain.Repositories;
-using WalletFlow.Infrastructure.Persistence.DbContext;
-
-namespace WalletFlow.Infrastructure.Persistence.Repositories
+﻿namespace WalletFlow.Infrastructure.Persistence.Repositories
 {
     public class TransactionRepository : ITransactionRepository
     {

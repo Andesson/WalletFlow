@@ -1,8 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using WalletFlow.Application.Interfaces;
-using WalletFlow.Application.DTOs;
-
-namespace WalletFlow.API.Controllers
+﻿namespace WalletFlow.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

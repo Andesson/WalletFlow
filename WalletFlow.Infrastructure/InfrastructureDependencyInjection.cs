@@ -1,11 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using WalletFlow.Domain.Repositories;
-using WalletFlow.Infrastructure.Persistence.DbContext;
-using WalletFlow.Infrastructure.Persistence.Repositories;
-
-namespace WalletFlow.Infrastructure
+﻿namespace WalletFlow.Infrastructure
 {
     public static class InfrastructureDependencyInjection
     {

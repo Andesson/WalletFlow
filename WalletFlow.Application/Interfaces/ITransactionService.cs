@@ -1,6 +1,4 @@
-﻿using WalletFlow.Application.DTOs;
-
-namespace WalletFlow.Application.Interfaces
+﻿namespace WalletFlow.Application.Interfaces
 {
     public interface ITransactionService
     {
