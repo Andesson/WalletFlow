@@ -2,7 +2,7 @@ services:
   walletflow-api:
     container_name: walletflow-api
     build:
-      context: ../..
+      context: .
       dockerfile: build/docker/Dockerfile
     ports:
       - "8080:8080"
@@ -12,22 +12,24 @@ services:
       - ASPNETCORE_URLS=http://+:8080;https://+:8081
       - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
       - ASPNETCORE_Kestrel__Certificates__Default__Password=YourPassword123
-      - ConnectionStrings__DefaultConnection=Server=db;Database=WalletFlow;User=sa;Password=YourStrong!Passw0rd;
+      - ConnectionStrings__DefaultConnection=Server=db;Port=3306;Database=WalletFlow;User=walletflow;Password=YourStrong!Passw0rd;
     volumes:
       - ./https:/https
     depends_on:
       - db
 
   db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+    image: mysql:8.4
     container_name: walletflow-db
     environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong!Passw0rd
+      - MYSQL_DATABASE=WalletFlow
+      - MYSQL_USER=walletflow
+      - MYSQL_PASSWORD=YourStrong!Passw0rd
+      - MYSQL_ROOT_PASSWORD=RootPassword123!
     ports:
-      - "1433:1433"
+      - "3306:3306"
     volumes:
-      - mssql_data:/var/opt/mssql
+      - mysql_data:/var/lib/mysql
 
 volumes:
-  mssql_data:
+  mysql_data:
