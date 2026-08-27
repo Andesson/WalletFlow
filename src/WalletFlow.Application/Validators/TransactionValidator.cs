@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using WalletFlow.Application.Services.Transactions.DTO;
+using WalletFlow.Application.DTOs;
 using WalletFlow.Domain.Errors;
 
 namespace WalletFlow.Application.Validators

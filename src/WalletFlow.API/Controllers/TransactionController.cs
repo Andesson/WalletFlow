@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WalletFlow.Application.Interfaces;
-using WalletFlow.Application.Services.Transactions.DTO;
+using WalletFlow.Application.DTOs;
 
 namespace WalletFlow.API.Controllers
 {

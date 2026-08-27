@@ -1,5 +1,4 @@
-﻿using WalletFlow.Application.core;
-using WalletFlow.Application.Services.Transactions.DTO;
+﻿using WalletFlow.Application.DTOs;
 
 namespace WalletFlow.Application.Interfaces
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace WalletFlow.Infrastructure.Migrations
+namespace WalletFlow.Infrastructure.Persistence.Migrations
 {
  public partial class InitialCreate : Migration
  {

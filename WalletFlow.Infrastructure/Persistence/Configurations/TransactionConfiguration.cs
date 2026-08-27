@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WalletFlow.Domain.Entities;
 
-namespace WalletFlow.Infrastructure.Database.Configurations
+namespace WalletFlow.Infrastructure.Persistence.Configurations
 {
     public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
     {

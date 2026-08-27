@@ -1,5 +1,5 @@
 ﻿
-namespace WalletFlow.Application.Services.Transactions.DTO
+namespace WalletFlow.Application.DTOs
 {
     public class TransactionCreateDto
     {

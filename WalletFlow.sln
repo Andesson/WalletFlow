@@ -5,15 +5,15 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.API", "src\WalletFlow.API\WalletFlow.API.csproj", "{6C438BC0-850E-4D44-80BD-55A21D7B9DE6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.API", "WalletFlow.API\WalletFlow.API.csproj", "{6C438BC0-850E-4D44-80BD-55A21D7B9DE6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.Application", "src\WalletFlow.Application\WalletFlow.Application.csproj", "{8D1CDC37-5289-469E-987C-E10CBD27B468}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.Application", "WalletFlow.Application\WalletFlow.Application.csproj", "{8D1CDC37-5289-469E-987C-E10CBD27B468}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.Domain", "src\WalletFlow.Domain\WalletFlow.Domain.csproj", "{5813AAAF-25B4-4B23-B41A-2E56F6F49036}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.Domain", "WalletFlow.Domain\WalletFlow.Domain.csproj", "{5813AAAF-25B4-4B23-B41A-2E56F6F49036}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.Infrastructure", "src\WalletFlow.Infrastructure\WalletFlow.Infrastructure.csproj", "{505F84A0-3536-4315-B067-5A4417592A45}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.Infrastructure", "WalletFlow.Infrastructure\WalletFlow.Infrastructure.csproj", "{505F84A0-3536-4315-B067-5A4417592A45}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.CrossCutting", "src\WalletFlow.CrossCutting\WalletFlow.CrossCutting.csproj", "{D92F96C6-F15D-4CC0-B101-E64EAC6D5D81}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletFlow.CrossCutting", "WalletFlow.CrossCutting\WalletFlow.CrossCutting.csproj", "{D92F96C6-F15D-4CC0-B101-E64EAC6D5D81}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject

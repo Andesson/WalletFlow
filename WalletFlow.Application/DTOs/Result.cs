@@ -1,7 +1,7 @@
 ﻿
 using WalletFlow.Domain.Errors;
 
-namespace WalletFlow.Application.core
+namespace WalletFlow.Application.DTOs
 {
     public class Result
     {

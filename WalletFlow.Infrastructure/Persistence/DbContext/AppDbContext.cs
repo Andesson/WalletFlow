@@ -2,9 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using WalletFlow.Domain.Entities;
 
-namespace WalletFlow.Infrastructure.Database.Context
+namespace WalletFlow.Infrastructure.Persistence.DbContext
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext : Microsoft.EntityFrameworkCore.DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)

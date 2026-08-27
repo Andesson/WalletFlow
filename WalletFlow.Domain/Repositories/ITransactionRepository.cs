@@ -1,6 +1,6 @@
 ﻿using WalletFlow.Domain.Entities;
 
-namespace WalletFlow.Domain.Interfaces
+namespace WalletFlow.Domain.Repositories
 {
     public interface ITransactionRepository
     {

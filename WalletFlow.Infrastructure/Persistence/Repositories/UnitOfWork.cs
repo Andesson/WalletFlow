@@ -1,7 +1,7 @@
-﻿using WalletFlow.Domain.Interfaces;
-using WalletFlow.Infrastructure.Database.Context;
+﻿using WalletFlow.Domain.Repositories;
+using WalletFlow.Infrastructure.Persistence.DbContext;
 
-namespace WalletFlow.Infrastructure.Database.Repositorys
+namespace WalletFlow.Infrastructure.Persistence.Repositories
 {
     public class UnitOfWork : IUnitOfWork
     {

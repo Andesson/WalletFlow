@@ -2,11 +2,11 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using WalletFlow.Infrastructure.Database.Context;
+using WalletFlow.Infrastructure.Persistence.DbContext;
 
 #nullable disable
 
-namespace WalletFlow.Infrastructure.Migrations
+namespace WalletFlow.Infrastructure.Persistence.Migrations
 {
  [DbContext(typeof(AppDbContext))]
  partial class WalletFlowInfrastructureModelSnapshot : ModelSnapshot

@@ -1,4 +1,4 @@
-﻿using WalletFlow.Application.Services.Transactions.DTO;
+﻿using WalletFlow.Application.DTOs;
 using WalletFlow.Domain.Entities;
 
 namespace WalletFlow.Application.Mappers
