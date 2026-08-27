@@ -1,10 +1,13 @@
 using System;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
 namespace WalletFlow.Infrastructure.Persistence.Migrations
 {
+ [DbContext(typeof(AppDbContext))]
+ [Migration("20251123_InitialCreate")]
  public partial class InitialCreate : Migration
  {
  protected override void Up(MigrationBuilder migrationBuilder)
