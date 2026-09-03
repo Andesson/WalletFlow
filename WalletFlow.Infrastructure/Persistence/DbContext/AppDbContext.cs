@@ -1,4 +1,7 @@
-﻿namespace WalletFlow.Infrastructure.Persistence.DbContext
+﻿using Microsoft.EntityFrameworkCore;
+using WalletFlow.Domain.Entities;
+
+namespace WalletFlow.Infrastructure.Persistence.DbContext
 {
     public class AppDbContext : Microsoft.EntityFrameworkCore.DbContext
     {

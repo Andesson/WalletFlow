@@ -1,4 +1,7 @@
-﻿namespace WalletFlow.Infrastructure.Persistence.Repositories
+﻿using WalletFlow.Domain.Repositories;
+using WalletFlow.Infrastructure.Persistence.DbContext;
+
+namespace WalletFlow.Infrastructure.Persistence.Repositories
 {
     public class UnitOfWork : IUnitOfWork
     {

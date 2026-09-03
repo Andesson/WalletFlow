@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using WalletFlow.Infrastructure.Persistence.DbContext;
+
 namespace WalletFlow.Infrastructure.Persistence.DbContext.DesignTime
 {
  // Design-time factory used by EF tools to create the DbContext when running migrations/updates.

@@ -1,6 +1,7 @@
 using System;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using WalletFlow.Infrastructure.Persistence.DbContext;
 
 #nullable disable
 
