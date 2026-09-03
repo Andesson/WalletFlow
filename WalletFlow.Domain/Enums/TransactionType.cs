@@ -1,5 +1,4 @@
-﻿
-namespace WalletFlow.Domain.Enums
+﻿namespace WalletFlow.Domain.Enums
 {
     public enum TransactionType
     {
