@@ -23,5 +23,12 @@ namespace WalletFlow.Infrastructure
 
             return services;
         }
+
+        public static void ApplyDatabaseMigrations(this IServiceProvider services)
+        {
+            using var scope = services.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            dbContext.Database.Migrate();
+        }
     }
 }
