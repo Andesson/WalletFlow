@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/launchsettings.json",
   "profiles": {
     "http": {
-      "commandName": "Project",
+      "commandName": "WalletFlow.API",
       "dotnetRunMessages": true,
       "launchBrowser": false,
       "applicationUrl": "http://localhost:5204",
@@ -11,7 +11,7 @@
       }
     },
     "https": {
-      "commandName": "Project",
+      "commandName": "WalletFlow.API",
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "swagger",

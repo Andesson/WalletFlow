@@ -1,4 +1,8 @@
-﻿namespace WalletFlow.Application.Validators
+﻿using FluentValidation;
+using WalletFlow.Application.DTOs;
+using WalletFlow.Domain.Errors;
+
+namespace WalletFlow.Application.Validators
 {
     public class TransactionValidator : AbstractValidator<TransactionCreateDto>
     {

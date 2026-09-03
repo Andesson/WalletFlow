@@ -1,4 +1,7 @@
-﻿namespace WalletFlow.Application.Validators
+﻿using FluentValidation;
+using ValidationError = WalletFlow.Domain.Errors.DomainError.ValidationError;
+
+namespace WalletFlow.Application.Validators
 {
     public static class ValidatorExtensions
     {
