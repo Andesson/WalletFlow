@@ -1,19 +1,12 @@
-﻿using Microsoft.AspNetCore.Builder;
-using WalletFlow.Infrastructure;
+﻿using WalletFlow.Infrastructure;
 using WalletFlow.Application;
+using WalletFlow.API.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
-
-// 🔹 Adiciona serviços das camadas (Application, Infra, etc)
+builder.Services.AddApiServices();
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddControllers();
-
-// 🔹 Swagger
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 app.Services.ApplyDatabaseMigrations();
