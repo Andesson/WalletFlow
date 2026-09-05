@@ -6,6 +6,10 @@ using WalletFlow.Application.Interfaces;
 
 namespace WalletFlow.Application
 {
+    public sealed class ApplicationAssemblyMarker
+    {
+    }
+
     public static class DependencyInjection
     {
         public static IServiceCollection AddApplicationServices(
