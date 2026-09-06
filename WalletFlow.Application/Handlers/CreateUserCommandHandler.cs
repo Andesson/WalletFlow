@@ -6,12 +6,12 @@ using WalletFlow.Domain.Repositories;
 
 namespace WalletFlow.Application.Handlers;
 
-public sealed class CreateAccountCommandHandler : IRequestHandler<CreateAccountCommand, Result<Guid>>
+public sealed class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Result<Guid>>
 {
     private readonly IUserRepository _userRepository;
     private readonly IUnitOfWork _unitOfWork;
 
-    public CreateAccountCommandHandler(
+    public CreateUserCommandHandler(
         IUserRepository userRepository,
         IUnitOfWork unitOfWork)
     {
@@ -20,15 +20,13 @@ public sealed class CreateAccountCommandHandler : IRequestHandler<CreateAccountC
     }
 
     public async Task<Result<Guid>> Handle(
-        CreateAccountCommand request,
+        CreateUserCommand request,
         CancellationToken cancellationToken)
     {
-        var user = new User
-        {
-            Id = request.Id,
-            Name = request.Name,
-            Email = request.Email
-        };
+        var user = User.Create(
+            request.Name,
+            request.Email,
+            request.Password);
 
         await _userRepository.AddAsync(user);
         await _unitOfWork.CommitAsync();

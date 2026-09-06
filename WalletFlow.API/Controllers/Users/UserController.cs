@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using WalletFlow.Application.Commands;
+using WalletFlow.API.Controllers.Users.Params;
 
 namespace WalletFlow.API.Controllers.Users;
 
@@ -18,14 +19,15 @@ public sealed class UserController : ControllerBase
 	[HttpPost]
 	[ProducesResponseType(StatusCodes.Status201Created)]
 	[ProducesResponseType(StatusCodes.Status400BadRequest)]
+	[ProducesResponseType(StatusCodes.Status403Forbidden)]
 	public async Task<IActionResult> Create(
         [FromBody] CreateUserRequest request,
         CancellationToken cancellationToken)
 	{
-		var command = new CreateAccountCommand(
-            request.Id,
+		var command = new CreateUserCommand(
             request.Name,
-            request.Email);
+            request.Email,
+            request.Password);
 
         var result = await _mediator.Send(command, cancellationToken);
 
