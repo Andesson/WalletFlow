@@ -11,6 +11,7 @@ namespace WalletFlow.Infrastructure.Persistence.DbContext
         }
 
         public DbSet<Transaction> Transactions => Set<Transaction>();
+        public DbSet<User> Users => Set<User>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

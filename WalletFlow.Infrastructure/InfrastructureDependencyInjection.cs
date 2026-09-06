@@ -19,6 +19,7 @@ namespace WalletFlow.Infrastructure
             );
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<ITransactionRepository, TransactionRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
             //services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
             return services;
