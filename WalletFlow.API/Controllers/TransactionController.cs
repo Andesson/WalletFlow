@@ -7,7 +7,7 @@ namespace WalletFlow.API.Controllers
 {
     [ApiController]
     [Authorize]
-    [Route("api/[controller]")]
+    [Route("api/v1/[controller]")]
     public class TransactionController : ControllerBase
     {
         private readonly ITransactionService _service;

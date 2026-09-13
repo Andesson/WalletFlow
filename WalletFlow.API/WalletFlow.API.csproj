@@ -20,4 +20,8 @@
     <ProjectReference Include="..\WalletFlow.Infrastructure\WalletFlow.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\Accounts\Params\" />
+  </ItemGroup>
+
 </Project>
