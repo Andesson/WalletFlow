@@ -12,7 +12,7 @@ namespace WalletFlow.Infrastructure.Persistence.Repositories
             _context = context;
         }
 
-        public async Task CommitAsync()
+        public async Task CommitAsync(CancellationToken ct)
         {
             await _context.SaveChangesAsync();
         }

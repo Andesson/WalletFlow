@@ -8,12 +8,17 @@ public sealed record PasswordHash
 
     private PasswordHash() { }
 
-    public PasswordHash(string value)
+    private PasswordHash(string value)
     {
         if (string.IsNullOrWhiteSpace(value))
             throw new ArgumentException(UserErrors.EmptyPassword.Message, nameof(value));
 
         Value = value;
+    }
+
+    public static PasswordHash Create(string value)
+    {
+        return new PasswordHash(value);
     }
 
     public override string ToString() => Value;

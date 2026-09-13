@@ -4,10 +4,10 @@ namespace WalletFlow.Application.Interfaces
 {
     public interface ITransactionService
     {
-        Task<Result<IEnumerable<TransactionResponseDto>>> GetAllAsync(Guid userId);
-        Task<Result<TransactionResponseDto>> GetByIdAsync(Guid id);
-        Task<Result> AddAsync(TransactionCreateDto dto);
-        Task<Result> UpdateAsync(Guid id, TransactionCreateDto dto);
+        Task<IEnumerable<TransactionResponseDto>> GetAllAsync(Guid userId);
+        Task<TransactionResponseDto> GetByIdAsync(Guid id);
+        Task AddAsync(TransactionCreateDto dto);
+        Task UpdateAsync(Guid id, TransactionCreateDto dto);
         Task DeleteAsync(Guid id);
     }
 }

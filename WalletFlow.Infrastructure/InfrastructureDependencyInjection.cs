@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Persistence.DbContext;
 using WalletFlow.Infrastructure.Persistence.Repositories;
+using WalletFlow.Infrastructure.Persistence.Repositories.Authentication;
 
 namespace WalletFlow.Infrastructure
 {
@@ -21,6 +22,8 @@ namespace WalletFlow.Infrastructure
             services.AddScoped<ITransactionRepository, TransactionRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
             //services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<ITokenService, JwtTokenService>();
 
             return services;
         }
