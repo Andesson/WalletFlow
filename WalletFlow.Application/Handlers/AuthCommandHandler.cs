@@ -11,9 +11,9 @@ public sealed class AuthCommandHandler(
     IUserRepository _userRepository,
     IPasswordHasher _passwordHasher,
     ITokenService _tokenService)
-    : IRequestHandler<AuthCommand, Result<AuthResponse>>
+    : IRequestHandler<AuthCommand, AuthResponse>
 {
-    public async Task<Result<AuthResponse>> Handle(
+    public async Task<AuthResponse> Handle(
         AuthCommand request,
         CancellationToken ct)
     {
@@ -24,20 +24,17 @@ public sealed class AuthCommandHandler(
             ct);
 
         if (user is null)
-            return Result<AuthResponse>.Failure(
-                AuthErrors.INVALID_CREDENTIALS);
+            throw new DomainException(AuthErrors.INVALID_CREDENTIALS);
 
         var passwordValid = _passwordHasher.Verify(
             request.Password,
             user.PasswordHash);
 
         if (!passwordValid)
-            return Result<AuthResponse>.Failure(
-                AuthErrors.INVALID_CREDENTIALS);
+            throw new DomainException(AuthErrors.INVALID_CREDENTIALS);
 
         var token = _tokenService.Generate(user);
 
-        return Result<AuthResponse>.Success(
-            new AuthResponse(token));
+        return new AuthResponse(token);
     }
 }

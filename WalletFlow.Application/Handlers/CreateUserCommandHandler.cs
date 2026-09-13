@@ -9,7 +9,7 @@ using WalletFlow.Domain.ValueObjects;
 namespace WalletFlow.Application.Handlers;
 
 public sealed class CreateUserCommandHandler
-    : IRequestHandler<CreateUserCommand, Result<Guid>>
+    : IRequestHandler<CreateUserCommand, Guid>
 {
     private readonly IUserRepository _userRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -25,7 +25,7 @@ public sealed class CreateUserCommandHandler
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<Result<Guid>> Handle(
+    public async Task<Guid> Handle(
         CreateUserCommand request,
         CancellationToken cancellationToken)
     {
@@ -44,6 +44,6 @@ public sealed class CreateUserCommandHandler
         await _unitOfWork.CommitAsync(
             cancellationToken);
 
-        return Result<Guid>.Success(user.Id);
+        return user.Id;
     }
 }

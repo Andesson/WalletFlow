@@ -31,8 +31,6 @@ public sealed class UserController : ControllerBase
 
         var result = await _mediator.Send(command, cancellationToken);
 
-		return result.IsSuccess
-			? StatusCode(StatusCodes.Status201Created, result.Value)
-			: BadRequest(result.Error);
+		return StatusCode(StatusCodes.Status201Created, result);
 	}
 }

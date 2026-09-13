@@ -1,6 +1,7 @@
 ﻿using WalletFlow.Infrastructure;
 using WalletFlow.Application;
 using WalletFlow.API.DependencyInjection;
+using WalletFlow.API.Middleware;
 using MediatR;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,8 @@ var app = builder.Build();
 app.Services.ApplyDatabaseMigrations();
 
 // 🔹 Middlewares
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -27,4 +30,3 @@ app.MapControllers();
 
 
 app.Run();
-

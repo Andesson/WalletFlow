@@ -31,8 +31,6 @@ public class AuthController : ControllerBase
                 request.Password), 
             cancellationToken);
 
-        return result.IsSuccess
-            ? Ok(result.Value)
-            : BadRequest(result.Error);
+        return Ok(result);
     }
 }
