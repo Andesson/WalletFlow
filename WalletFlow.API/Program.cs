@@ -1,12 +1,12 @@
-﻿using WalletFlow.Infrastructure;
-using WalletFlow.Application;
-using WalletFlow.API.DependencyInjection;
+﻿using WalletFlow.API.DependencyInjection;
 using WalletFlow.API.Middleware;
-using MediatR;
+using WalletFlow.Application;
+using WalletFlow.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddApiServices();
+builder.Services.AddApiServices(
+    builder.Configuration);
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly));
 builder.Services.AddApplicationServices();
