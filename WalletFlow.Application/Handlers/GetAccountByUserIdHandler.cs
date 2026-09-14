@@ -24,7 +24,7 @@ namespace WalletFlow.Application.Handlers
 
                     return new AccountResponse(
                         account.Id,
-                        account.UserId.Id,
+                        account.UserId,
                         account.Balance);
                 }, cancellationToken);
         }
