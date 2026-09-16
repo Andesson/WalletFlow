@@ -1,17 +1,19 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
+using WalletFlow.Application;
 
-namespace WalletFlow.API.DependencyInjection
+namespace WalletFlow.API.DependencyInjection;
+
+public static class ApiDependencyInjection
 {
-    public static class ApiDependencyInjection
+    public static IServiceCollection AddApiServices(
+        this IServiceCollection services)
     {
-        public static IServiceCollection AddApiServices(this IServiceCollection services)
-        {
-            services.AddOpenApi();
-            services.AddControllers();
-            services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
+        services.AddMediatR(cfg =>
+            cfg.RegisterServicesFromAssembly(
+                typeof(ApplicationAssemblyMarker).Assembly));
+        services.AddControllers();
+        services.AddEndpointsApiExplorer();
 
-            return services;
-        }
+        return services;
     }
 }

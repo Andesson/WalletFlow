@@ -1,11 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WalletFlow.Application.DTOs;
 using WalletFlow.Application.Interfaces;
 
 namespace WalletFlow.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Authorize]
+    [Route("api/v1/[controller]")]
     public class TransactionController : ControllerBase
     {
         private readonly ITransactionService _service;

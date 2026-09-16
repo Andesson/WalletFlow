@@ -1,22 +1,25 @@
-﻿using WalletFlow.Infrastructure;
-using WalletFlow.Application;
-using WalletFlow.API.DependencyInjection;
+﻿using WalletFlow.API.DependencyInjection;
 using WalletFlow.API.Middleware;
-using MediatR;
+using WalletFlow.Application;
+using WalletFlow.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApiServices();
-builder.Services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly));
+
+builder.Services.AddAuthenticationServices(
+    builder.Configuration);
+
+builder.Services.AddSwaggerServices();
+
 builder.Services.AddApplicationServices();
-builder.Services.AddInfrastructureServices(builder.Configuration);
+
+builder.Services.AddInfrastructureServices(
+    builder.Configuration);
+
 var app = builder.Build();
 
 app.Services.ApplyDatabaseMigrations();
-
-// 🔹 Middlewares
-app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -25,8 +28,12 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseAuthorization();
-app.MapControllers();
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
 
 app.Run();
