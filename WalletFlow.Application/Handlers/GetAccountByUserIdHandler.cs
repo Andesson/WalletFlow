@@ -12,14 +12,14 @@ namespace WalletFlow.Application.Handlers
     {
         public Task<AccountResponse> Handle(GetAccountByUserIdQuery request, CancellationToken cancellationToken)
         {
-            return accountRepository.GetAccountByUserIdAsync(request.UserId.Value)
+            return accountRepository.GetAccountByUserIdAsync(request.UserId!.Value)
                 .ContinueWith(task =>
                 {
                     var account = task.Result;
 
                     if (account is null)
                     {
-                        throw new KeyNotFoundException($"Account not found for userId: {request.UserId}");
+                        throw new KeyNotFoundException($"Account not found for userId: {request.UserId!.Value}");
                     }
 
                     return new AccountResponse(
