@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using WalletFlow.Domain.Aggregates;
 using WalletFlow.Domain.Entities;
 
 namespace WalletFlow.Infrastructure.Persistence.DbContext

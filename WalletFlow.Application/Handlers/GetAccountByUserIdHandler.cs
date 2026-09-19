@@ -12,7 +12,7 @@ namespace WalletFlow.Application.Handlers
     {
         public Task<AccountResponse> Handle(GetAccountByUserIdQuery request, CancellationToken cancellationToken)
         {
-            return accountRepository.GetAccountByUserIdAsync(request.UserId!.Value)
+            return accountRepository.GetAccountByUserIdAsync(request.UserId!.Value, cancellationToken)
                 .ContinueWith(task =>
                 {
                     var account = task.Result;
@@ -25,7 +25,7 @@ namespace WalletFlow.Application.Handlers
                     return new AccountResponse(
                         account.Id,
                         account.UserId,
-                        account.Balance);
+                        account.InitialBalance.Amount);
                 }, cancellationToken);
         }
     }
