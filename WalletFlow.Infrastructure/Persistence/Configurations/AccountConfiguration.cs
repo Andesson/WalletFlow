@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using WalletFlow.Domain.Entities;
+using WalletFlow.Domain.Aggregates;
 
 namespace WalletFlow.Infrastructure.Persistence.Configurations;
 
@@ -12,17 +12,35 @@ public sealed class AccountConfiguration : IEntityTypeConfiguration<Account>
 
         builder.HasKey(account => account.Id);
 
-        builder.Property(account => account.Balance)
-            .HasColumnType("decimal(18,2)")
+        builder.Property(account => account.Name)
+            .HasMaxLength(150)
             .IsRequired();
 
-        builder.HasOne(account => account.User)
-            .WithOne()
-            .HasForeignKey<Account>(account => account.UserId)
+        builder.Property(account => account.Type)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();
+
+        builder.OwnsOne(account => account.InitialBalance, money =>
+        {
+            money.Property(value => value.Amount)
+                .HasColumnName("InitialBalance")
+                .HasColumnType("decimal(18,2)")
+                .IsRequired();
+
+            money.Property(value => value.Currency)
+                .HasColumnName("Currency")
+                .HasMaxLength(3)
+                .IsRequired();
+        });
+
+        builder.HasOne<WalletFlow.Domain.Entities.User>()
+            .WithMany()
+            .HasForeignKey(account => account.UserId)
             .OnDelete(DeleteBehavior.Cascade)
             .IsRequired();
 
         builder.HasIndex(account => account.UserId)
-            .IsUnique();
+            .IsUnique(false);
     }
 }

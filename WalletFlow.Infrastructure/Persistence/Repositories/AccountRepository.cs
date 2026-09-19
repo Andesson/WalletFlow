@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using WalletFlow.Domain.Entities;
+using WalletFlow.Domain.Aggregates;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Persistence.DbContext;
 
@@ -14,12 +14,16 @@ namespace WalletFlow.Infrastructure.Persistence.Repositories
             _context = context;
         }
 
-        public async Task<Account?> GetAccountByUserIdAsync(Guid userId)
+        public async Task<Account?> GetAccountByUserIdAsync(Guid userId, CancellationToken ct)
         {
             return await _context.Accounts
                 .AsNoTracking()
-                .Include(account => account.User)
-                .FirstOrDefaultAsync(account => account.UserId == userId);
+                .FirstOrDefaultAsync(account => account.UserId == userId, ct);
+        }
+
+        public async Task AddAsync(Account account, CancellationToken ct)
+        {
+            await _context.Accounts.AddAsync(account, ct);
         }
     }
 }
