@@ -1,4 +1,5 @@
 using WalletFlow.Domain.Errors;
+using WalletFlow.Domain.Guads;
 
 namespace WalletFlow.Domain.ValueObjects;
 
@@ -10,11 +11,10 @@ public sealed record Email
 
     private Email(string value)
     {
-        if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException(UserErrors.EmptyEmail.Message, nameof(value));
+        Guards.AgainstNullOrWhiteSpace(value, nameof(Email));
 
         if (!value.Contains('@'))
-            throw new ArgumentException(UserErrors.InvalidEmail.Message, nameof(value));
+            throw new DomainException(UserErrors.InvalidEmail);
 
         Value = value;
     }

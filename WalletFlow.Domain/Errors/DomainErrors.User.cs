@@ -10,8 +10,6 @@
             new("User.NotCreated", "Erro ao salvar Usuário");
         public static readonly UserErrors InvalidEmail =
             new("User.InvalidEmail", "Email inválido.");
-        public static readonly UserErrors EmptyEmail =
-            new("User.EmptyEmail", "Email não pode ser vazio.");
         public static readonly UserErrors InvalidPassword =
             new("User.InvalidPassword", "Senha inválida."); 
         public static readonly UserErrors EmptyPassword =

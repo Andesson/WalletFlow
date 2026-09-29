@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using WalletFlow.Application.Commands;
-using WalletFlow.Application.DTOs;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Domain.ValueObjects;
