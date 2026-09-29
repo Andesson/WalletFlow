@@ -3,5 +3,9 @@
 namespace WalletFlow.Application.DTOs.Responses
 {
     [ExcludeFromCodeCoverage]
-    public sealed record AccountResponse();
+    public sealed record AccountResponse(
+        Guid Id,
+        Guid UserId,
+        decimal Balance
+    );
 }
