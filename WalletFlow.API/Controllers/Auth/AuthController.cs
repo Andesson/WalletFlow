@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using WalletFlow.API.Controllers.Auth.Params;
 using WalletFlow.Application.Commands;
 
 namespace WalletFlow.API.Controllers.Auth;
@@ -28,7 +27,7 @@ public class AuthController : ControllerBase
         var result = await _mediator.Send(
             new AuthCommand(
                 request.Email,
-                request.Password), 
+                request.Password),
             cancellationToken);
 
         return Ok(result);

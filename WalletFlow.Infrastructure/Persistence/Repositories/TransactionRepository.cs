@@ -3,50 +3,48 @@ using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Persistence.DbContext;
 
-namespace WalletFlow.Infrastructure.Persistence.Repositories
+namespace WalletFlow.Infrastructure.Persistence.Repositories;
+
+public sealed class TransactionRepository
+    : Repository<Transaction>, ITransactionRepository
 {
-    public class TransactionRepository : ITransactionRepository
+    public TransactionRepository(AppDbContext context)
+        : base(context)
     {
-        private readonly AppDbContext _context;
+    }
 
-        public TransactionRepository(AppDbContext context)
-        {
-            _context = context;
-        }
+    public async Task<IEnumerable<Transaction>> GetAllAsync(Guid userId)
+    {
+        return await DbSet
+            .Where(transaction => transaction.UserId == userId)
+            .AsNoTracking()
+            .ToListAsync();
+    }
 
-        public async Task<IEnumerable<Transaction>> GetAllAsync(Guid userId)
-        {
-            return await _context.Transactions
-                .Where(t => t.UserId == userId)
-                .AsNoTracking()
-                .ToListAsync();
-        }
+    public async Task<Transaction?> GetByIdAsync(Guid id)
+    {
+        return await DbSet.FindAsync(id);
+    }
 
-        public async Task<Transaction?> GetByIdAsync(Guid id)
-        {
-            return await _context.Transactions.FindAsync(id);
-        }
+    public async Task AddAsync(Transaction transaction)
+    {
+        await DbSet.AddAsync(transaction);
+        await Context.SaveChangesAsync();
+    }
 
-        public async Task AddAsync(Transaction transaction)
-        {
-            await _context.Transactions.AddAsync(transaction);
-            await _context.SaveChangesAsync();
-        }
+    public async Task UpdateAsync(Transaction transaction)
+    {
+        DbSet.Update(transaction);
+        await Context.SaveChangesAsync();
+    }
 
-        public async Task UpdateAsync(Transaction transaction)
+    public async Task DeleteAsync(Guid id)
+    {
+        var transaction = await DbSet.FindAsync(id);
+        if (transaction is not null)
         {
-            _context.Transactions.Update(transaction);
-            await _context.SaveChangesAsync();
-        }
-
-        public async Task DeleteAsync(Guid id)
-        {
-            var transaction = await _context.Transactions.FindAsync(id);
-            if (transaction != null)
-            {
-                _context.Transactions.Remove(transaction);
-                await _context.SaveChangesAsync();
-            }
+            DbSet.Remove(transaction);
+            await Context.SaveChangesAsync();
         }
     }
 }

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace WalletFlow.API.Controllers.Users.Params;
+namespace WalletFlow.API.Controllers.Users;
 
 [ExcludeFromCodeCoverage]
 public sealed record CreateUserRequest(

@@ -1,22 +1,22 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WalletFlow.Domain.Entities;
 
-namespace WalletFlow.Infrastructure.Persistence.DbContext
+namespace WalletFlow.Infrastructure.Persistence.DbContext;
+
+public class AppDbContext : Microsoft.EntityFrameworkCore.DbContext
 {
-    public class AppDbContext : Microsoft.EntityFrameworkCore.DbContext
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options)
-            : base(options)
-        {
-        }
+    }
 
-        public DbSet<Transaction> Transactions => Set<Transaction>();
-        public DbSet<User> Users => Set<User>();
+    public DbSet<Transaction> Transactions => Set<Transaction>();
+    public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<User> Users => Set<User>();
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-            base.OnModelCreating(modelBuilder);
-        }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        base.OnModelCreating(modelBuilder);
     }
 }

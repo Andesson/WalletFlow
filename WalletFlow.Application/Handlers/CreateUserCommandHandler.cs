@@ -37,6 +37,14 @@ public sealed class CreateUserCommandHandler
             Email.Create(request.Email),
             PasswordHash.Create(passwordHash));
 
+        if (await _userRepository.ExistsAsync(
+            user.Email,
+            cancellationToken))
+        {
+            throw new InvalidOperationException(
+                $"User with email '{user.Email}' already exists.");
+        }
+
         await _userRepository.AddAsync(
             user,
             cancellationToken);

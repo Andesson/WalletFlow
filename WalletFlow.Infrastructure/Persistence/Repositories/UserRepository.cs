@@ -6,25 +6,20 @@ using WalletFlow.Infrastructure.Persistence.DbContext;
 
 namespace WalletFlow.Infrastructure.Persistence.Repositories;
 
-public sealed class UserRepository : IUserRepository
+public sealed class UserRepository
+    : Repository<User>, IUserRepository
 {
-    private readonly AppDbContext _context;
-
     public UserRepository(AppDbContext context)
+        : base(context)
     {
-        _context = context;
     }
 
-    public async Task AddAsync(User user, CancellationToken ct)
+    public async Task<User?> GetByEmailAsync(
+    Email email,
+    CancellationToken ct)
     {
-        await _context.Users.AddAsync(user, ct);
-    }
-
-    public async Task<User?> GetByEmailAsync(Email email, CancellationToken ct)
-    {
-        return await _context.Users
-            .FirstOrDefaultAsync(
-                user => user.Email.Value == email.Value,
-                ct);
+        return await DbSet.FirstOrDefaultAsync(
+            x => x.Email == email,
+            ct);
     }
 }

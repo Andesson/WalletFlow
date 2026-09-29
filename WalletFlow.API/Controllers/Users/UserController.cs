@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using WalletFlow.Application.Commands;
-using WalletFlow.API.Controllers.Users.Params;
 
 namespace WalletFlow.API.Controllers.Users;
 
