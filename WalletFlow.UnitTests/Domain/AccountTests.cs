@@ -43,7 +43,7 @@ public sealed class AccountTests
     public void Create_Should_Reject_Empty_Account_Name()
     {
         var exception = Assert.Throws<DomainException>(() =>
-            Account.Create(Guid.NewGuid(), " ", AccountType.Cash, Money.Create(0, "BRL")));
+            Account.Create(Guid.NewGuid(), " ", AccountType.Checking, Money.Create(0, "BRL")));
 
         Assert.Equal(AccountErrors.InvalidName.Code, exception.Error.Code);
     }

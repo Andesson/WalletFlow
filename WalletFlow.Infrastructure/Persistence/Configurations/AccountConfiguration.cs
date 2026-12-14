@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using WalletFlow.Domain.Aggregates;
+using WalletFlow.Domain.Entities;
 
 namespace WalletFlow.Infrastructure.Persistence.Configurations;
 

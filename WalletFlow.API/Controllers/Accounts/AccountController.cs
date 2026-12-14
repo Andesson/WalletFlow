@@ -13,7 +13,7 @@ public sealed class AccountController(IMediator mediator) : ControllerBase
 {
     [HttpPost]
     [ProducesResponseType(typeof(AccountResponse), StatusCodes.Status201Created)]
-    public async Task<IActionResult> Create(CreateAccountRequest request, CancellationToken ct)
+    public async Task<IActionResult> Create(WalletFlow.API.Requests.CreateAccountRequest request, CancellationToken ct)
     {
         var result = await mediator.Send(new CreateAccountCommand(request.Name, request.Type, request.OpeningBalance), ct);
         return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
