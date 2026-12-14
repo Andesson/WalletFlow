@@ -1,6 +1,6 @@
 using MediatR;
 using WalletFlow.Application.Commands;
-using WalletFlow.Domain.Aggregates;
+using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
@@ -9,6 +9,7 @@ using WalletFlow.Domain.ValueObjects;
 namespace WalletFlow.Application.Handlers
 {
     public class CreateAccountCommandHandler(
+        IUserRepository userRepository,
         IAccountRepository accountRepository,
         IUnitOfWork unitOfWork)
     : IRequestHandler<CreateAccountCommand, Guid>
@@ -19,11 +20,14 @@ namespace WalletFlow.Application.Handlers
                 !Enum.GetNames<AccountType>().Contains(request.Tipo, StringComparer.OrdinalIgnoreCase))
                 throw new DomainException(AccountErrors.InvalidType);
 
+            var user = await userRepository.GetByIdAsync(request.UserId, cancellationToken)
+                ?? throw new DomainException(UserErrors.NotExists);
+            var initialBalance = Money.Create(request.SaldoInicial, request.Moeda);
             var account = Account.Create(
-                request.UserId,
+                user,
                 request.Nome,
                 type,
-                Money.Create(request.SaldoInicial, request.Moeda));
+                initialBalance.Amount);
 
             await accountRepository.AddAsync(account, cancellationToken);
             await unitOfWork.CommitAsync(cancellationToken);

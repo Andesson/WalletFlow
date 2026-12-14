@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,7 @@ namespace WalletFlow.API.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/v1")]
+[ExcludeFromCodeCoverage]
 public sealed class FinancialSummaryController(IMediator mediator) : ControllerBase
 {
     [HttpGet("financial-summary")]

@@ -54,6 +54,14 @@ Endpoints protegidos utilizam:
 
 O token é gerado durante o login e posteriormente validado pelo middleware de autenticação do ASP.NET Core.
 
+A chave de assinatura não deve ser versionada. Para executar localmente, configure-a no User Secrets do projeto da API (mínimo de 32 caracteres):
+
+```powershell
+dotnet user-secrets set "Jwt:Key" "<uma-chave-aleatoria-com-pelo-menos-32-caracteres>" --project .\WalletFlow.API
+```
+
+Issuer e Audience já têm valores de desenvolvimento em `appsettings.Development.json`. Em outros ambientes, configure a chave via `Jwt__Key` ou por um cofre de segredos; não use uma chave de desenvolvimento em produção.
+
 ## 📌 Principais recursos
 
 * Cadastro de usuários

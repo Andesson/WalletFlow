@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using System.Diagnostics.CodeAnalysis;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WalletFlow.API.Requests;
@@ -9,11 +10,12 @@ namespace WalletFlow.API.Controllers.Accounts;
 [Authorize]
 [ApiController]
 [Route("api/v1/accounts")]
+[ExcludeFromCodeCoverage]
 public sealed class AccountController(IMediator mediator) : ControllerBase
 {
     [HttpPost]
     [ProducesResponseType(typeof(AccountResponse), StatusCodes.Status201Created)]
-    public async Task<IActionResult> Create(CreateAccountRequest request, CancellationToken ct)
+    public async Task<IActionResult> Create(WalletFlow.API.Requests.CreateAccountRequest request, CancellationToken ct)
     {
         var result = await mediator.Send(new CreateAccountCommand(request.Name, request.Type, request.OpeningBalance), ct);
         return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);

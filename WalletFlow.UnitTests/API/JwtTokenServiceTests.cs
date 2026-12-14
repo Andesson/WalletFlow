@@ -10,6 +10,26 @@ namespace WalletFlow.UnitTests.API;
 
 public sealed class JwtTokenServiceTests
 {
+    [Theory]
+    [InlineData("", "issuer", "audience")]
+    [InlineData("test-signing-key-with-at-least-32-characters", "", "audience")]
+    [InlineData("test-signing-key-with-at-least-32-characters", "issuer", "")]
+    public void Generate_RejectsIncompleteConfiguration(string key, string issuer, string audience)
+    {
+        var service = new JwtTokenService(Options.Create(new JwtOptions
+        {
+            Key = key,
+            Issuer = issuer,
+            Audience = audience,
+            ExpiresInMinutes = 10
+        }));
+        var user = User.Create("Alice", Email.Create("alice@example.com"), PasswordHash.Create("hash"));
+
+        var exception = Assert.Throws<InvalidOperationException>(() => service.Generate(user));
+
+        Assert.Equal("Configuração JWT incompleta.", exception.Message);
+    }
+
     [Fact]
     public void Generate_IncludesIdentityClaimsAndDoesNotExposePasswordHash()
     {

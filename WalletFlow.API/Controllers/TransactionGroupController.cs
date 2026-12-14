@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,7 @@ namespace WalletFlow.API.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/v1/transaction-groups")]
+[ExcludeFromCodeCoverage]
 public sealed class TransactionGroupController(IMediator mediator) : ControllerBase
 {
     [HttpPost]

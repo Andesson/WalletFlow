@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using WalletFlow.Infrastructure.Persistence.DbContext;
@@ -7,6 +8,7 @@ using WalletFlow.Infrastructure.Persistence.DbContext;
 
 namespace WalletFlow.Infrastructure.Persistence.Migrations
 {
+ [ExcludeFromCodeCoverage]
  [DbContext(typeof(AppDbContext))]
  [Migration("20251123_InitialCreate")]
  public partial class InitialCreate : Migration

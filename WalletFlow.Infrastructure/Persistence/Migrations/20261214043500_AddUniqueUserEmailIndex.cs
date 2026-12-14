@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using WalletFlow.Infrastructure.Persistence.DbContext;
@@ -6,6 +7,7 @@ using WalletFlow.Infrastructure.Persistence.DbContext;
 
 namespace WalletFlow.Infrastructure.Persistence.Migrations;
 
+[ExcludeFromCodeCoverage]
 [DbContext(typeof(AppDbContext))]
 [Migration("20261214043500_AddUniqueUserEmailIndex")]
 public sealed class AddUniqueUserEmailIndex : Migration
