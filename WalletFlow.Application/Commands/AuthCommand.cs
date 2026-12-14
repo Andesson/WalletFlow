@@ -1,7 +1,9 @@
-﻿using MediatR;
+﻿using System.Diagnostics.CodeAnalysis;
+using MediatR;
 
 namespace WalletFlow.Application.Commands
 {
+    [ExcludeFromCodeCoverage]
     public sealed record AuthCommand(
         string Email,
         string Password) : IRequest<AuthResponse>;

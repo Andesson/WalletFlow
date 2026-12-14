@@ -56,22 +56,35 @@ public static class CategorySeed
             ("other", "Outros", null)
         };
 
+        var seededIds = new Dictionary<string, Guid>(StringComparer.Ordinal);
         foreach (var seed in categories)
         {
             var existing = await context.Categories.FirstOrDefaultAsync(category => category.Code == seed.Code, ct);
             if (existing is not null)
+            {
+                seededIds[seed.Code] = existing.Id;
                 continue;
+            }
 
             Guid? parentId = null;
             if (seed.ParentCode is not null)
             {
-                var parent = await context.Categories.FirstOrDefaultAsync(category => category.Code == seed.ParentCode, ct);
-                if (parent is null)
-                    continue;
-                parentId = parent.Id;
+                if (seededIds.TryGetValue(seed.ParentCode, out var seededParentId))
+                {
+                    parentId = seededParentId;
+                }
+                else
+                {
+                    var parent = await context.Categories.FirstOrDefaultAsync(category => category.Code == seed.ParentCode, ct);
+                    if (parent is null)
+                        continue;
+                    parentId = parent.Id;
+                }
             }
 
-            context.Categories.Add(Category.CreateSystem(seed.Code, seed.Name, TransactionType.Expense, parentId));
+            var category = Category.CreateSystem(seed.Code, seed.Name, TransactionType.Expense, parentId);
+            context.Categories.Add(category);
+            seededIds[seed.Code] = category.Id;
         }
 
         await context.SaveChangesAsync(ct);

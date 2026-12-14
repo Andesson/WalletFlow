@@ -143,6 +143,10 @@ public sealed class FinancialEntityTests
 
         Assert.Equal(parent.Id, child.ParentCategoryId);
         Assert.Equal(userId, child.UserId);
+
+        var exception = Assert.Throws<DomainException>(() => child.Update("Restaurantes", TransactionType.Expense, child.Id));
+
+        Assert.Same(FinancialErrors.CategorySelfReference, exception.Error);
     }
 
     [Fact]
@@ -169,6 +173,12 @@ public sealed class FinancialEntityTests
 
         Assert.Equal(userId, group.UserId);
         Assert.True(group.IsActive);
+
+        group.Update("Business trip", "Work", start.AddDays(1), end.AddDays(1));
+        Assert.Equal("Business trip", group.Name);
+        Assert.Equal("Work", group.Description);
+        Assert.Equal(start.AddDays(1), group.StartDate);
+        Assert.Equal(end.AddDays(1), group.EndDate);
 
         group.Deactivate();
         Assert.False(group.IsActive);

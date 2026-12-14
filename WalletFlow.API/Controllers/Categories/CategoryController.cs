@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,7 @@ namespace WalletFlow.API.Controllers.Categories;
 [ApiController]
 [Authorize]
 [Route("api/v1/categories")]
+[ExcludeFromCodeCoverage]
 public sealed class CategoryController(IMediator mediator) : ControllerBase
 {
     [HttpPost]

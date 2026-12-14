@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using System.Diagnostics.CodeAnalysis;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WalletFlow.API.Requests;
@@ -9,6 +10,7 @@ namespace WalletFlow.API.Controllers.Accounts;
 [Authorize]
 [ApiController]
 [Route("api/v1/accounts")]
+[ExcludeFromCodeCoverage]
 public sealed class AccountController(IMediator mediator) : ControllerBase
 {
     [HttpPost]

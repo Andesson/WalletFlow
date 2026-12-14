@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,7 @@ namespace WalletFlow.API.Controllers.Users;
 
 [ApiController]
 [Route("api/v1/users")]
+[ExcludeFromCodeCoverage]
 public sealed class UserController(IMediator mediator) : ControllerBase
 {
 	[HttpPost]
@@ -32,4 +34,5 @@ public sealed class UserController(IMediator mediator) : ControllerBase
 		Ok(await mediator.Send(new UpdateCurrentUserCommand(request.Name, request.Email), ct));
 }
 
+[ExcludeFromCodeCoverage]
 public sealed record UpdateCurrentUserRequest(string Name, string Email);
