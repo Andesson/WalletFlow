@@ -1,13 +1,12 @@
 ﻿using WalletFlow.Domain.Entities;
 
-namespace WalletFlow.Domain.Repositories
+namespace WalletFlow.Domain.Repositories;
+
+public interface ITransactionRepository : IRepository<Transaction>
 {
-    public interface ITransactionRepository
-    {
-        Task<IEnumerable<Transaction>> GetAllAsync(Guid userId);
-        Task<Transaction?> GetByIdAsync(Guid id);
-        Task AddAsync(Transaction transaction);
-        Task UpdateAsync(Transaction transaction);
-        Task DeleteAsync(Guid id);
-    }
+    Task<Transaction?> GetOwnedAsync(Guid id, Guid userId, CancellationToken ct);
+    Task<TransactionPage> GetPageAsync(Guid userId, TransactionQuery query, CancellationToken ct);
+    Task<IReadOnlyList<Transaction>> GetForUserAsync(Guid userId, DateTime? from, DateTime? to, CancellationToken ct);
+    Task<IReadOnlyList<Transaction>> GetByGroupAsync(Guid groupId, Guid userId, CancellationToken ct);
+    Task<bool> HasCategoryTransactionsAsync(Guid categoryId, CancellationToken ct);
 }

@@ -1,4 +1,6 @@
-﻿using WalletFlow.Domain.ValueObjects;
+﻿using WalletFlow.Domain.Errors;
+using WalletFlow.Domain.Guads;
+using WalletFlow.Domain.ValueObjects;
 
 namespace WalletFlow.Domain.Entities;
 
@@ -33,10 +35,25 @@ public sealed class User
         Email email,
         PasswordHash passwordHash)
     {
-        return new User(
-            Guid.NewGuid(),
-            name,
-            email,
-            passwordHash);
+        ValidateName(name);
+        Guards.AgainstNull(email, nameof(email));
+        Guards.AgainstNull(passwordHash, nameof(passwordHash));
+
+        return new User(Guid.NewGuid(), name.Trim(), email, passwordHash);
+    }
+
+    public void UpdateProfile(string name, Email email)
+    {
+        ValidateName(name);
+        Guards.AgainstNull(email, nameof(email));
+        Name = name.Trim();
+        Email = email;
+    }
+
+    private static void ValidateName(string name)
+    {
+        Guards.AgainstNullOrWhiteSpace(name, nameof(name));
+        if (name.Trim().Length > 200)
+            throw new DomainException(UserErrors.InvalidName);
     }
 }

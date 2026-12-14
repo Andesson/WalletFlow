@@ -4,19 +4,19 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace WalletFlow.Infrastructure.Persistence.DbContext.DesignTime
 {
     // Design-time factory used by EF tools to create the DbContext when running migrations/updates.
-    // Update the connection string below or set the environment variable "DefaultConnection" in your shell.
+    // Configure DefaultConnection or ConnectionStrings__DefaultConnection in the environment.
     public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
     {
         public AppDbContext CreateDbContext(string[] args)
         {
-            // Try to read connection string from environment variable first
-            var envConn = System.Environment.GetEnvironmentVariable("DefaultConnection");
-            string connectionString = envConn ?? "Server=(localdb)\\MSSQLLocalDB;Database=WalletFlow;Trusted_Connection=True;";
+            var connectionString =
+                System.Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection") ??
+                System.Environment.GetEnvironmentVariable("DefaultConnection")
+                ?? throw new InvalidOperationException("Configure ConnectionStrings__DefaultConnection or DefaultConnection.");
 
             var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-            // Do NOT use AutoDetect here because AutoDetect attempts to open a connection to detect server version
-            // which can fail in environments where the DB is not reachable. Provide the server version explicitly.
-            var serverVersion = ServerVersion.Parse("8.0.33-mysql");
+            var serverVersion = ServerVersion.Parse(
+                System.Environment.GetEnvironmentVariable("Database__ServerVersion") ?? "8.0.33-mysql");
             optionsBuilder.UseMySql(connectionString, serverVersion);
 
             return new AppDbContext(optionsBuilder.Options);

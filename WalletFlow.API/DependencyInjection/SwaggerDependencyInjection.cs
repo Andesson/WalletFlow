@@ -22,21 +22,7 @@ public static class SwaggerDependencyInjection
                         "Informe o token JWT."
                 });
 
-            options.AddSecurityRequirement(
-                new OpenApiSecurityRequirement
-                {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        Array.Empty<string>()
-                    }
-                });
+            options.OperationFilter<ApiContractOperationFilter>();
         });
 
         return services;

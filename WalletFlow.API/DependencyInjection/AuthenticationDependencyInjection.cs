@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using WalletFlow.Infrastructure.Configuration;
 
 namespace WalletFlow.API.DependencyInjection;
 
@@ -10,7 +11,16 @@ public static class AuthenticationDependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var jwt = configuration.GetSection("Jwt");
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Key), "JWT Key is required.")
+            .Validate(options => options.Key.Length >= 32, "JWT Key must contain at least 32 characters.")
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Issuer), "JWT Issuer is required.")
+            .Validate(options => !string.IsNullOrWhiteSpace(options.Audience), "JWT Audience is required.")
+            .Validate(options => options.ExpiresInMinutes is > 0 and <= 1440, "JWT expiration must be between 1 and 1440 minutes.")
+            .ValidateOnStart();
+
+        var jwt = configuration.GetSection(JwtOptions.SectionName);
 
         services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

@@ -1,4 +1,4 @@
-using WalletFlow.Domain.Errors;
+using WalletFlow.Domain.Guads;
 
 namespace WalletFlow.Domain.ValueObjects;
 
@@ -10,9 +10,7 @@ public sealed record PasswordHash
 
     private PasswordHash(string value)
     {
-        if (string.IsNullOrWhiteSpace(value))
-            throw new ArgumentException(UserErrors.EmptyPassword.Message, nameof(value));
-
+        Guards.AgainstNullOrWhiteSpace(value, nameof(PasswordHash));
         Value = value;
     }
 

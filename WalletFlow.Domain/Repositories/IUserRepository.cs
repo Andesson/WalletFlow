@@ -3,12 +3,8 @@ using WalletFlow.Domain.ValueObjects;
 
 namespace WalletFlow.Domain.Repositories;
 
-public interface IUserRepository
+public interface IUserRepository : IRepository<User>
 {
-    Task AddAsync(
-        User user, 
-        CancellationToken ct);
-
     Task<User?> GetByEmailAsync(
             Email email,
             CancellationToken ct);

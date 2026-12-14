@@ -1,36 +1,35 @@
-using Microsoft.AspNetCore.Mvc;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WalletFlow.Application.Commands;
-using WalletFlow.API.Controllers.Users.Params;
+using WalletFlow.Application.Features;
 
 namespace WalletFlow.API.Controllers.Users;
 
 [ApiController]
 [Route("api/v1/users")]
-public sealed class UserController : ControllerBase
+public sealed class UserController(IMediator mediator) : ControllerBase
 {
-	private readonly IMediator _mediator;
-
-	public UserController(IMediator mediator)
-	{
-		_mediator = mediator;
-	}
-
 	[HttpPost]
-	[ProducesResponseType(StatusCodes.Status201Created)]
+	[ProducesResponseType(typeof(UserCreatedResponse), StatusCodes.Status201Created)]
 	[ProducesResponseType(StatusCodes.Status400BadRequest)]
-	[ProducesResponseType(StatusCodes.Status403Forbidden)]
-	public async Task<IActionResult> Create(
-        [FromBody] CreateUserRequest request,
-        CancellationToken cancellationToken)
+	public async Task<IActionResult> Create([FromBody] CreateUserRequest request, CancellationToken ct)
 	{
-		var command = new CreateUserCommand(
-            request.Name,
-            request.Email,
-            request.Password);
-
-        var result = await _mediator.Send(command, cancellationToken);
-
-		return StatusCode(StatusCodes.Status201Created, result);
+		var userId = await mediator.Send(new CreateUserCommand(request.Name, request.Email, request.Password), ct);
+		return StatusCode(StatusCodes.Status201Created, new UserCreatedResponse(userId));
 	}
+
+	[Authorize]
+	[HttpGet("me")]
+	[ProducesResponseType(typeof(UserProfileResponse), StatusCodes.Status200OK)]
+	public async Task<IActionResult> GetCurrent(CancellationToken ct) =>
+		Ok(await mediator.Send(new GetCurrentUserQuery(), ct));
+
+	[Authorize]
+	[HttpPut("me")]
+	[ProducesResponseType(typeof(UserProfileResponse), StatusCodes.Status200OK)]
+	public async Task<IActionResult> UpdateCurrent([FromBody] UpdateCurrentUserRequest request, CancellationToken ct) =>
+		Ok(await mediator.Send(new UpdateCurrentUserCommand(request.Name, request.Email), ct));
 }
+
+public sealed record UpdateCurrentUserRequest(string Name, string Email);

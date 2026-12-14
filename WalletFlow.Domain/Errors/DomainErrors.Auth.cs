@@ -6,7 +6,7 @@
             : base(code, message) {}
 
         public static readonly AuthErrors INVALID_CREDENTIALS =
-            new("Auth.INVALID_CREDENTIALS", "INVALID_CREDENTIALS");
+            new("Auth.InvalidCredentials", "E-mail ou senha inválidos.");
     }
 }
     

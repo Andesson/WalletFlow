@@ -1,15 +1,18 @@
 ﻿
-namespace WalletFlow.Domain.Errors
+namespace WalletFlow.Domain.Errors;
+
+public sealed class TransactionErrors : DomainError
 {
-    public sealed class TrasactionErrors : DomainError
+    private TransactionErrors(string code, string message) : base(code, message)
     {
-        private TrasactionErrors(string code, string message)
-            : base(code, message) { }
-        public static readonly TrasactionErrors ReleaseDateFuture =
-            new("Movie.ReleaseDateFuture", "A data de lançamento não pode ser no futuro.");
-        public static readonly TrasactionErrors NotExists =
-            new("Transaction.NotExists", "A transação não existe.");
-        public static readonly TrasactionErrors NotCreated =
-            new("Transaction.NotCreated", "Erro ao salvar Transação");
     }
+
+    public static readonly TransactionErrors ReleaseDateFuture =
+        new("Transaction.DateInFuture", "A data da transação não pode estar no futuro.");
+    public static readonly TransactionErrors NotExists =
+        new("Transaction.NotExists", "A transação não existe.");
+    public static readonly TransactionErrors NotCreated =
+        new("Transaction.NotCreated", "Erro ao salvar a transação.");
+    public static readonly TransactionErrors DateRequired =
+        new("Transaction.DateRequired", "A data da transação é obrigatória.");
 }

@@ -2,8 +2,8 @@ namespace WalletFlow.Domain.Enums;
 
 public enum AccountType
 {
-    Checking = 1,
-    Savings = 2,
-    Cash = 3,
-    Digital = 4
+    Wallet = 1,
+    Checking = 2,
+    Savings = 3,
+    Other = 4
 }

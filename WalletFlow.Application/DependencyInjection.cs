@@ -1,8 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using FluentValidation;
-using WalletFlow.Application.Services.Transactions;
-using WalletFlow.Application.Validators;
-using WalletFlow.Application.Interfaces;
+﻿using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace WalletFlow.Application
 {
@@ -15,11 +12,8 @@ namespace WalletFlow.Application
         public static IServiceCollection AddApplicationServices(
             this IServiceCollection services)
         {
-            services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
-
-            services.AddScoped<ITransactionService, TransactionService>();
-            services.AddScoped<TransactionValidator>();
-
+            services.AddMediatR(configuration =>
+                configuration.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly));
             return services;
         }
     }
