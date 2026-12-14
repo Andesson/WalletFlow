@@ -1,4 +1,4 @@
-using WalletFlow.Domain.Entities;
+using WalletFlow.Domain.Aggregates;
 
 namespace WalletFlow.Domain.Repositories;
 

@@ -42,6 +42,17 @@ public static class AuthenticationDependencyInjection
                                 Encoding.UTF8.GetBytes(
                                     jwt["Key"]!))
                     };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnChallenge = context =>
+                    {
+                        context.HandleResponse();
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        context.Response.ContentType = "application/json";
+                        return context.Response.WriteAsJsonAsync(new { code = "UNAUTHORIZED" });
+                    }
+                };
             });
 
         services.AddAuthorization();
