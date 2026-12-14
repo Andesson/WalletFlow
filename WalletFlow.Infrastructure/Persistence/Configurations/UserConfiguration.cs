@@ -6,6 +6,8 @@ namespace WalletFlow.Infrastructure.Persistence.Configurations
 {
     public class UserConfiguration : IEntityTypeConfiguration<User>
     {
+        internal const string EmailUniqueIndexName = "IX_Users_Email";
+
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.ToTable("Users");
@@ -22,6 +24,9 @@ namespace WalletFlow.Infrastructure.Persistence.Configurations
                         .HasColumnName("Email")
                         .HasMaxLength(200)
                         .IsRequired();
+                    email.HasIndex(x => x.Value)
+                        .IsUnique()
+                        .HasDatabaseName(EmailUniqueIndexName);
                 });
 
             builder.OwnsOne(x => x.PasswordHash,

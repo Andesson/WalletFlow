@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using WalletFlow.Domain.Errors;
 
@@ -28,6 +29,7 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         var (status, title, detail, code) = exception switch
         {
             DomainException { Error: var error } => MapDomainError(error),
+            UnauthorizedAccessException => (StatusCodes.Status401Unauthorized, "Não autorizado", "Usuário autenticado inválido.", "Unauthorized"),
             ArgumentException => (StatusCodes.Status400BadRequest, "Dados inválidos", exception.Message, "ValidationError"),
             _ => (StatusCodes.Status500InternalServerError, "Erro interno do servidor", "Ocorreu um erro inesperado. Tente novamente mais tarde.", "InternalServerError")
         };
@@ -42,7 +44,11 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         };
         problem.Extensions["code"] = code;
         problem.Extensions["traceId"] = context.TraceIdentifier;
-        await context.Response.WriteAsJsonAsync(problem);
+        await JsonSerializer.SerializeAsync(
+            context.Response.Body,
+            problem,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web),
+            context.RequestAborted);
     }
 
     private static (int, string, string, string) MapDomainError(DomainError error)
@@ -51,6 +57,7 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         {
             DomainError.ValidationError => StatusCodes.Status400BadRequest,
             _ when error.Code == AuthErrors.INVALID_CREDENTIALS.Code => StatusCodes.Status401Unauthorized,
+            _ when error.Code == FinancialErrors.AuthenticatedUserRequired.Code => StatusCodes.Status401Unauthorized,
             _ when error.Code.EndsWith(".NotExists", StringComparison.Ordinal) => StatusCodes.Status404NotFound,
             _ => StatusCodes.Status400BadRequest
         };

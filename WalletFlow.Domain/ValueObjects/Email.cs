@@ -13,7 +13,7 @@ public sealed record Email
     {
         Guards.AgainstNullOrWhiteSpace(value, nameof(Email));
 
-        if (!value.Contains('@'))
+        if (!value.Contains('@') || value.Length > 200)
             throw new DomainException(UserErrors.InvalidEmail);
 
         Value = value;

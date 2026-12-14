@@ -1,50 +1,58 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WalletFlow.Domain.Entities;
+using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Persistence.DbContext;
 
 namespace WalletFlow.Infrastructure.Persistence.Repositories;
 
-public sealed class TransactionRepository
-    : Repository<Transaction>, ITransactionRepository
+public sealed class TransactionRepository : Repository<Transaction>, ITransactionRepository
 {
-    public TransactionRepository(AppDbContext context)
-        : base(context)
+    public TransactionRepository(AppDbContext context) : base(context)
     {
     }
 
-    public async Task<IEnumerable<Transaction>> GetAllAsync(Guid userId)
+    public async Task<Transaction?> GetOwnedAsync(Guid id, Guid userId, CancellationToken ct) =>
+        await DbSet.Include(transaction => transaction.Category)
+            .FirstOrDefaultAsync(transaction => transaction.Id == id && transaction.UserId == userId && !transaction.IsDeleted, ct);
+
+    public async Task<TransactionPage> GetPageAsync(Guid userId, TransactionQuery query, CancellationToken ct)
     {
-        return await DbSet
-            .Where(transaction => transaction.UserId == userId)
-            .AsNoTracking()
-            .ToListAsync();
+        var filtered = ApplyFilters(DbSet.AsNoTracking().Include(transaction => transaction.Category)
+            .Where(transaction => transaction.UserId == userId && !transaction.IsDeleted), query);
+        var count = await filtered.CountAsync(ct);
+        var items = await filtered.OrderByDescending(transaction => transaction.Date)
+            .ThenByDescending(transaction => transaction.Id)
+            .Skip((query.Page - 1) * query.PageSize).Take(query.PageSize).ToListAsync(ct);
+        return new TransactionPage(items, count);
     }
 
-    public async Task<Transaction?> GetByIdAsync(Guid id)
+    public async Task<IReadOnlyList<Transaction>> GetForUserAsync(Guid userId, DateTime? from, DateTime? to, CancellationToken ct)
     {
-        return await DbSet.FindAsync(id);
+        var query = DbSet.AsNoTracking().Include(transaction => transaction.Category)
+            .Where(transaction => transaction.UserId == userId && !transaction.IsDeleted);
+        if (from.HasValue)
+            query = query.Where(transaction => transaction.Date >= from.Value);
+        if (to.HasValue)
+            query = query.Where(transaction => transaction.Date <= to.Value);
+        return await query.ToListAsync(ct);
     }
 
-    public async Task AddAsync(Transaction transaction)
-    {
-        await DbSet.AddAsync(transaction);
-        await Context.SaveChangesAsync();
-    }
+    public Task<bool> HasCategoryTransactionsAsync(Guid categoryId, CancellationToken ct) =>
+        DbSet.AnyAsync(transaction => transaction.CategoryId == categoryId, ct);
 
-    public async Task UpdateAsync(Transaction transaction)
+    private static IQueryable<Transaction> ApplyFilters(IQueryable<Transaction> query, TransactionQuery filters)
     {
-        DbSet.Update(transaction);
-        await Context.SaveChangesAsync();
-    }
-
-    public async Task DeleteAsync(Guid id)
-    {
-        var transaction = await DbSet.FindAsync(id);
-        if (transaction is not null)
-        {
-            DbSet.Remove(transaction);
-            await Context.SaveChangesAsync();
-        }
+        if (filters.From.HasValue)
+            query = query.Where(transaction => transaction.Date >= filters.From.Value);
+        if (filters.To.HasValue)
+            query = query.Where(transaction => transaction.Date <= filters.To.Value);
+        if (filters.Type.HasValue)
+            query = query.Where(transaction => transaction.Type == filters.Type.Value);
+        if (filters.CategoryId.HasValue)
+            query = query.Where(transaction => transaction.CategoryId == filters.CategoryId.Value);
+        if (filters.AccountId.HasValue)
+            query = query.Where(transaction => transaction.AccountId == filters.AccountId.Value);
+        return query;
     }
 }

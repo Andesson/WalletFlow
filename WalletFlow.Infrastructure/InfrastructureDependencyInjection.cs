@@ -15,12 +15,13 @@ public static class InfrastructureDependencyInjection
         services.AddDbContext<AppDbContext>(options =>
             options.UseMySql(
                 config.GetConnectionString("DefaultConnection"),
-                ServerVersion.AutoDetect(config.GetConnectionString("DefaultConnection"))
+                ServerVersion.Parse(config["Database:ServerVersion"] ?? "8.0.33-mysql")
             )
         );
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         services.AddScoped<IAccountRepository, AccountRepository>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<ITransactionRepository, TransactionRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();

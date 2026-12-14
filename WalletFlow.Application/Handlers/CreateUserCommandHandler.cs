@@ -1,8 +1,7 @@
 using MediatR;
 using WalletFlow.Application.Commands;
-using WalletFlow.Application.DTOs;
-using WalletFlow.Application.Interfaces;
 using WalletFlow.Domain.Entities;
+using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Domain.ValueObjects;
 
@@ -29,28 +28,18 @@ public sealed class CreateUserCommandHandler
         CreateUserCommand request,
         CancellationToken cancellationToken)
     {
-        var passwordHash = _passwordHasher.Hash(
-            request.Password);
-
-        var user = User.Create(
-            request.Name,
-            Email.Create(request.Email),
-            PasswordHash.Create(passwordHash));
-
-        if (await _userRepository.ExistsAsync(
-            user.Email,
-            cancellationToken))
+        var email = Email.Create(request.Email);
+        if (await _userRepository.GetByEmailAsync(email, cancellationToken) is not null)
         {
-            throw new InvalidOperationException(
-                $"User with email '{user.Email}' already exists.");
+            throw new DomainException(UserErrors.EmailAlreadyExists);
         }
 
-        await _userRepository.AddAsync(
-            user,
-            cancellationToken);
+        var passwordHash = PasswordHash.Create(
+            _passwordHasher.Hash(request.Password));
+        var user = User.Create(request.Name, email, passwordHash);
 
-        await _unitOfWork.CommitAsync(
-            cancellationToken);
+        await _userRepository.AddAsync(user, cancellationToken);
+        await _unitOfWork.CommitAsync(cancellationToken);
 
         return user.Id;
     }

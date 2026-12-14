@@ -15,11 +15,11 @@ public sealed class UserRepository
     }
 
     public async Task<User?> GetByEmailAsync(
-    Email email,
-    CancellationToken ct)
+        Email email,
+        CancellationToken ct)
     {
         return await DbSet.FirstOrDefaultAsync(
-            x => x.Email == email,
+            user => user.Email.Value == email.Value,
             ct);
     }
 }

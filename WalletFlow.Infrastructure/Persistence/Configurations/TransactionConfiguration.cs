@@ -2,38 +2,30 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WalletFlow.Domain.Entities;
 
-namespace WalletFlow.Infrastructure.Persistence.Configurations
+namespace WalletFlow.Infrastructure.Persistence.Configurations;
+
+public sealed class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
 {
-    public class TransactionConfiguration : IEntityTypeConfiguration<Transaction>
+    public void Configure(EntityTypeBuilder<Transaction> builder)
     {
-        public void Configure(EntityTypeBuilder<Transaction> builder)
-        {
-            builder.ToTable("Transactions");
-
-            builder.HasKey(t => t.Id);
-
-            builder.Property(t => t.Title)
-                   .IsRequired()
-                   .HasMaxLength(150);
-
-            builder.Property(t => t.Description)
-                   .HasMaxLength(500);
-
-            builder.Property(t => t.Amount)
-                   .HasColumnType("decimal(18,2)")
-                   .IsRequired();
-
-            builder.Property(t => t.Type)
-                   .IsRequired();
-
-            builder.Property(t => t.Date)
-                   .IsRequired();
-
-            builder.Property(t => t.IsRecurring)
-                   .HasDefaultValue(false);
-
-            builder.Property(t => t.UserId)
-                   .IsRequired();
-        }
+        builder.ToTable("Transactions");
+        builder.HasKey(transaction => transaction.Id);
+        builder.Property(transaction => transaction.Title).IsRequired().HasMaxLength(150);
+        builder.Property(transaction => transaction.Description).HasMaxLength(500);
+        builder.Property(transaction => transaction.Amount).HasColumnType("decimal(18,2)").IsRequired();
+        builder.Property(transaction => transaction.Type).IsRequired();
+        builder.Property(transaction => transaction.Date).IsRequired();
+        builder.Property(transaction => transaction.IsRecurring).HasDefaultValue(false);
+        builder.Property(transaction => transaction.IsDeleted).HasDefaultValue(false);
+        builder.Property(transaction => transaction.UserId).IsRequired();
+        builder.HasOne(transaction => transaction.User).WithMany()
+            .HasForeignKey(transaction => transaction.UserId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(transaction => transaction.Account).WithMany()
+            .HasForeignKey(transaction => transaction.AccountId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(transaction => transaction.Category).WithMany()
+            .HasForeignKey(transaction => transaction.CategoryId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(transaction => new { transaction.UserId, transaction.Date });
+        builder.HasIndex(transaction => transaction.AccountId);
+        builder.HasIndex(transaction => transaction.CategoryId);
     }
 }

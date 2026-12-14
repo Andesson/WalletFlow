@@ -1,31 +1,49 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WalletFlow.Application.Querys;
+using WalletFlow.API.Requests;
+using WalletFlow.Application.Features;
 
-namespace WalletFlow.API.Controllers.Accounts
+namespace WalletFlow.API.Controllers.Accounts;
+
+[Authorize]
+[ApiController]
+[Route("api/v1/accounts")]
+public sealed class AccountController(IMediator mediator) : ControllerBase
 {
-    [Authorize]
-    [Route("api/v1/[controller]")]
-    [ApiController]
-    public class AccountController : ControllerBase
+    [HttpPost]
+    [ProducesResponseType(typeof(AccountResponse), StatusCodes.Status201Created)]
+    public async Task<IActionResult> Create(CreateAccountRequest request, CancellationToken ct)
     {
-        private readonly IMediator _mediator;
+        var result = await mediator.Send(new CreateAccountCommand(request.Name, request.Type, request.OpeningBalance), ct);
+        return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+    }
 
-        public AccountController(IMediator mediator)
-        {
-            _mediator = mediator;
-        }
+    [HttpGet]
+    [ProducesResponseType(typeof(IReadOnlyList<AccountResponse>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll(CancellationToken ct) =>
+        Ok(await mediator.Send(new GetAccountsQuery(), ct));
 
-        [HttpGet]
-        [Route("/accounts/{userId:guid}")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetByUserId(
-            Guid? userId,
-            CancellationToken ct)
-        {
-            return Ok(await _mediator.Send(new GetAccountByUserIdQuery(userId), ct));
-        }
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(AccountResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken ct) =>
+        Ok(await mediator.Send(new GetAccountQuery(id), ct));
+
+    [HttpGet("{id:guid}/balance")]
+    [ProducesResponseType(typeof(AccountBalanceResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetBalance(Guid id, CancellationToken ct) =>
+        Ok(await mediator.Send(new GetAccountBalanceQuery(id), ct));
+
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(typeof(AccountResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> Update(Guid id, UpdateAccountRequest request, CancellationToken ct) =>
+        Ok(await mediator.Send(new UpdateAccountCommand(id, request.Name, request.Type), ct));
+
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+    {
+        await mediator.Send(new DeleteAccountCommand(id), ct);
+        return NoContent();
     }
 }
