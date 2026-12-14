@@ -54,6 +54,6 @@ public sealed class User
     {
         Guards.AgainstNullOrWhiteSpace(name, nameof(name));
         if (name.Trim().Length > 200)
-            throw new DomainException(new DomainError.ValidationError("O nome deve conter no máximo 200 caracteres."));
+            throw new DomainException(UserErrors.InvalidName);
     }
 }

@@ -1,5 +1,4 @@
 using MediatR;
-using WalletFlow.Application.DTOs;
 
 namespace WalletFlow.Application.Commands;
 public sealed record CreateUserCommand(

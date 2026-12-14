@@ -77,7 +77,7 @@ public sealed class TransactionHandlerTests
         var exception = await Assert.ThrowsAsync<DomainException>(() => handler.Handle(
             new GetTransactionsQuery(null, null, null, null, null, Page: 0), CancellationToken.None));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Financial.InvalidPagination", exception.Error.Code);
     }
 
     [Fact]

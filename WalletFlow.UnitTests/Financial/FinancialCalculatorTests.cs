@@ -79,7 +79,7 @@ public sealed class FinancialCalculatorTests
             Guid.NewGuid(),
             Guid.NewGuid()));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Transaction.InvalidAmount", exception.Error.Code);
     }
 
     private static User CreateUser() =>

@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
+using WalletFlow.Infrastructure.Configuration;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.ValueObjects;
 using WalletFlow.Infrastructure.Persistence.Repositories.Authentication;
@@ -12,17 +13,15 @@ public sealed class JwtTokenServiceTests
     [Fact]
     public void Generate_IncludesIdentityClaimsAndDoesNotExposePasswordHash()
     {
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["Jwt:Key"] = "test-signing-key-with-at-least-32-characters",
-                ["Jwt:Issuer"] = "WalletFlow.Tests",
-                ["Jwt:Audience"] = "WalletFlow.Tests",
-                ["Jwt:ExpiresInMinutes"] = "10"
-            })
-            .Build();
+        var options = Options.Create(new JwtOptions
+        {
+            Key = "test-signing-key-with-at-least-32-characters",
+            Issuer = "WalletFlow.Tests",
+            Audience = "WalletFlow.Tests",
+            ExpiresInMinutes = 10
+        });
         var user = User.Create("Alice", Email.Create("alice@example.com"), PasswordHash.Create("do-not-return-this"));
-        var service = new JwtTokenService(configuration);
+        var service = new JwtTokenService(options);
 
         var jwt = new JwtSecurityTokenHandler().ReadJwtToken(service.Generate(user));
 

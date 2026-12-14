@@ -4,15 +4,15 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace WalletFlow.Infrastructure.Persistence.DbContext.DesignTime
 {
     // Design-time factory used by EF tools to create the DbContext when running migrations/updates.
-    // Update the connection string below or set the environment variable "DefaultConnection" in your shell.
+    // Configure DefaultConnection or ConnectionStrings__DefaultConnection in the environment.
     public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
     {
         public AppDbContext CreateDbContext(string[] args)
         {
             var connectionString =
                 System.Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection") ??
-                System.Environment.GetEnvironmentVariable("DefaultConnection") ??
-                "Server=localhost;Port=3306;Database=WalletFlow;User=walletflow;";
+                System.Environment.GetEnvironmentVariable("DefaultConnection")
+                ?? throw new InvalidOperationException("Configure ConnectionStrings__DefaultConnection or DefaultConnection.");
 
             var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
             var serverVersion = ServerVersion.Parse(

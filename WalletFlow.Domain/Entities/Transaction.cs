@@ -15,6 +15,10 @@ public class Transaction
     public TransactionType Type { get; private set; }
     public string Description { get; private set; } = string.Empty;
     public DateTime Date { get; private set; }
+    public DateTime OccurredAt { get; private set; }
+    public DateTime CreatedAt { get; private set; }
+    public DateTime UpdatedAt { get; private set; }
+    public Guid? GroupId { get; private set; }
     public bool IsRecurring { get; private set; }
     public bool IsDeleted { get; private set; }
     public Guid UserId { get; private set; }
@@ -28,8 +32,18 @@ public class Transaction
         TransactionType type, DateTime date, Guid userId, Guid accountId, Guid categoryId,
         bool isRecurring = false)
     {
+        return Create(title, description, amount, type, date, userId, accountId, categoryId, isRecurring, null);
+    }
+
+    public static Transaction Create(string title, string? description, decimal amount,
+        TransactionType type, DateTime occurredAt, Guid userId, Guid accountId, Guid categoryId,
+        bool isRecurring, Guid? groupId)
+    {
         Validate(title, amount, type, userId, accountId, categoryId);
         ValidateDescription(description);
+        if (occurredAt == default)
+            throw new DomainException(TransactionErrors.DateRequired);
+        var now = DateTime.UtcNow;
         return new Transaction
         {
             Id = Guid.NewGuid(),
@@ -37,10 +51,14 @@ public class Transaction
             Description = description?.Trim() ?? string.Empty,
             Amount = amount,
             Type = type,
-            Date = date,
+            Date = occurredAt,
+            OccurredAt = occurredAt,
+            CreatedAt = now,
+            UpdatedAt = now,
             UserId = userId,
             AccountId = accountId,
             CategoryId = categoryId,
+            GroupId = groupId,
             IsRecurring = isRecurring
         };
     }
@@ -55,29 +73,49 @@ public class Transaction
         Amount = amount;
         Type = type;
         Date = date;
+        OccurredAt = date;
+        UpdatedAt = DateTime.UtcNow;
         AccountId = accountId;
         CategoryId = categoryId;
         IsRecurring = isRecurring;
     }
 
-    public void Delete() => IsDeleted = true;
+    public void AssignToGroup(Guid groupId)
+    {
+        if (groupId == Guid.Empty)
+            throw new DomainException(FinancialErrors.TransactionGroupNotExists);
+        GroupId = groupId;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public void RemoveFromGroup()
+    {
+        GroupId = null;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public void Delete()
+    {
+        IsDeleted = true;
+        UpdatedAt = DateTime.UtcNow;
+    }
 
     private static void Validate(string title, decimal amount, TransactionType type,
         Guid userId, Guid accountId, Guid categoryId)
     {
         if (string.IsNullOrWhiteSpace(title) || title.Trim().Length > 150)
-            throw new DomainException(new DomainError.ValidationError("O título da transação deve conter entre 1 e 150 caracteres."));
+            throw new DomainException(FinancialErrors.InvalidTransactionTitle);
         if (amount <= 0 || amount > 9999999999999999.99m || decimal.Round(amount, 2) != amount)
-            throw new DomainException(new DomainError.ValidationError("O valor da transação deve ser maior que zero e compatível com a precisão monetária."));
+            throw new DomainException(FinancialErrors.InvalidTransactionAmount);
         if (!Enum.IsDefined(type))
-            throw new DomainException(new DomainError.ValidationError("Tipo de transação inválido."));
+            throw new DomainException(FinancialErrors.InvalidTransactionType);
         if (userId == Guid.Empty || accountId == Guid.Empty || categoryId == Guid.Empty)
-            throw new DomainException(new DomainError.ValidationError("Usuário, conta e categoria são obrigatórios."));
+            throw new DomainException(FinancialErrors.InvalidTransactionReferences);
     }
 
     private static void ValidateDescription(string? description)
     {
         if (description?.Length > 500)
-            throw new DomainException(new DomainError.ValidationError("A descrição deve conter no máximo 500 caracteres."));
+            throw new DomainException(FinancialErrors.InvalidTransactionDescription);
     }
 }

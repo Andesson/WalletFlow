@@ -23,7 +23,7 @@ public sealed class FinancialSummaryHandler(
     internal static void ValidatePeriod(DateTime? from, DateTime? to)
     {
         if (from.HasValue && to.HasValue && from > to)
-            throw new DomainException(new DomainError.ValidationError("A data inicial deve ser anterior à data final."));
+            throw new DomainException(FinancialErrors.InvalidPeriod);
     }
 }
 

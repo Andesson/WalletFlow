@@ -43,6 +43,54 @@ public sealed class SqlitePersistenceTests
     }
 
     [Fact]
+    public async Task SystemAndPersonalCategoriesPersistWithCompatibleUserForeignKey()
+    {
+        await using var connection = await OpenConnectionAsync();
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connection).Options;
+        await using var context = new AppDbContext(options);
+        await context.Database.EnsureCreatedAsync();
+
+        var user = CreateUser("category-owner@example.com");
+        var systemCategory = Category.CreateSystem("system-test", "Sistema", TransactionType.Expense);
+        var personalCategory = Category.CreatePersonalized(user.Id, "Personalizada", TransactionType.Expense, null);
+        context.AddRange(user, systemCategory, personalCategory);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var loadedSystem = await context.Categories.SingleAsync(category => category.Id == systemCategory.Id);
+        var loadedPersonal = await context.Categories.SingleAsync(category => category.Id == personalCategory.Id);
+        Assert.True(loadedSystem.IsSystem);
+        Assert.Null(loadedSystem.UserId);
+        Assert.False(loadedPersonal.IsSystem);
+        Assert.Equal(user.Id, loadedPersonal.UserId);
+    }
+
+    [Fact]
+    public async Task PersistsTransactionGroupAndAssociatesOwnedTransaction()
+    {
+        await using var connection = await OpenConnectionAsync();
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connection).Options;
+        await using var context = new AppDbContext(options);
+        await context.Database.EnsureCreatedAsync();
+
+        var user = CreateUser("group-owner@example.com");
+        var account = Account.Create(user, "Wallet", AccountType.Wallet, 0m);
+        var category = Category.Create(user.Id, "Transport", TransactionType.Expense);
+        var group = TransactionGroup.Create(user.Id, "Passeio", null, null, null);
+        var transaction = Transaction.Create("Uber", null, 30m, TransactionType.Expense,
+            DateTime.UtcNow, user.Id, account.Id, category.Id, false, group.Id);
+        context.AddRange(user, account, category, group, transaction);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var loaded = await context.Transactions
+            .Include(item => item.Category)
+            .SingleAsync(item => item.Id == transaction.Id);
+        Assert.Equal(group.Id, loaded.GroupId);
+        Assert.Equal(user.Id, loaded.UserId);
+    }
+
+    [Fact]
     public async Task UserEmailUniqueIndexRejectsDuplicateEmail()
     {
         await using var connection = await OpenConnectionAsync();

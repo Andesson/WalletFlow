@@ -15,7 +15,7 @@ public sealed class CategoryController(IMediator mediator) : ControllerBase
     [ProducesResponseType(typeof(CategoryResponse), StatusCodes.Status201Created)]
     public async Task<IActionResult> Create(CreateCategoryRequest request, CancellationToken ct)
     {
-        var result = await mediator.Send(new CreateCategoryCommand(request.Name, request.Type), ct);
+        var result = await mediator.Send(new CreateCategoryCommand(request.Name, request.Type, request.ParentCategoryId), ct);
         return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
     }
 
@@ -32,7 +32,7 @@ public sealed class CategoryController(IMediator mediator) : ControllerBase
     [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(CategoryResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> Update(Guid id, UpdateCategoryRequest request, CancellationToken ct) =>
-        Ok(await mediator.Send(new UpdateCategoryCommand(id, request.Name, request.Type), ct));
+        Ok(await mediator.Send(new UpdateCategoryCommand(id, request.Name, request.Type, request.ParentCategoryId), ct));
 
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

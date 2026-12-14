@@ -17,5 +17,7 @@
             new("User.EmptyPassword", "Senha não pode ser vazia.");
         public static readonly UserErrors EmailAlreadyExists =
             new("User.EmailAlreadyExists", "Já existe um usuário cadastrado com este e-mail.");
+        public static readonly UserErrors InvalidName =
+            new("User.InvalidName", "O nome deve conter no máximo 200 caracteres.");
     }
 }

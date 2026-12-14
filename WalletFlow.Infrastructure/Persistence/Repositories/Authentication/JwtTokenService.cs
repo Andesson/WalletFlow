@@ -1,37 +1,36 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Repositories;
+using WalletFlow.Infrastructure.Configuration;
 
 namespace WalletFlow.Infrastructure.Persistence.Repositories.Authentication;
 
 public sealed class JwtTokenService : ITokenService
 {
-    private readonly IConfiguration _configuration;
+    private readonly JwtOptions _options;
 
-    public JwtTokenService(IConfiguration configuration)
+    [ActivatorUtilitiesConstructor]
+    public JwtTokenService(IOptions<JwtOptions> options)
     {
-        _configuration = configuration;
+        _options = options.Value;
     }
 
     public string Generate(User user)
     {
-        var jwtSettings = _configuration.GetSection("Jwt");
+        if (string.IsNullOrWhiteSpace(_options.Key) ||
+            string.IsNullOrWhiteSpace(_options.Issuer) ||
+            string.IsNullOrWhiteSpace(_options.Audience))
+            throw new InvalidOperationException("Configuração JWT incompleta.");
 
-        var key = jwtSettings["Key"]
-            ?? throw new InvalidOperationException("JWT Key não configurada.");
-
-        var issuer = jwtSettings["Issuer"]
-            ?? throw new InvalidOperationException("JWT Issuer não configurado.");
-
-        var audience = jwtSettings["Audience"]
-            ?? throw new InvalidOperationException("JWT Audience não configurado.");
-
-        var expiresInMinutes = int.Parse(
-            jwtSettings["ExpiresInMinutes"] ?? "60");
+        var key = _options.Key;
+        var issuer = _options.Issuer;
+        var audience = _options.Audience;
+        var expiresInMinutes = _options.ExpiresInMinutes;
 
         var claims = new[]
         {

@@ -49,7 +49,7 @@ public static class FinancialCalculator
 
     public static IReadOnlyList<MonthlySummary> Monthly(IEnumerable<Transaction> transactions) =>
         transactions
-            .GroupBy(transaction => new { transaction.Date.Year, transaction.Date.Month })
+            .GroupBy(transaction => new { transaction.OccurredAt.Year, transaction.OccurredAt.Month })
             .Select(group =>
             {
                 var income = group.Where(transaction => transaction.Type == TransactionType.Income).Sum(transaction => transaction.Amount);

@@ -65,6 +65,7 @@ public sealed class DependencyInjectionTests
         Assert.IsType<AccountRepository>(serviceProvider.GetRequiredService<IAccountRepository>());
         Assert.IsType<CategoryRepository>(serviceProvider.GetRequiredService<ICategoryRepository>());
         Assert.IsType<TransactionRepository>(serviceProvider.GetRequiredService<ITransactionRepository>());
+        Assert.IsType<TransactionGroupRepository>(serviceProvider.GetRequiredService<ITransactionGroupRepository>());
         Assert.IsType<UserRepository>(serviceProvider.GetRequiredService<IUserRepository>());
         Assert.IsType<PasswordHasher>(serviceProvider.GetRequiredService<IPasswordHasher>());
         Assert.IsType<JwtTokenService>(serviceProvider.GetRequiredService<ITokenService>());
@@ -91,6 +92,7 @@ public sealed class DependencyInjectionTests
         Assert.Contains("api/v1/accounts", routeTemplates);
         Assert.Contains("api/v1/categories", routeTemplates);
         Assert.Contains("api/v1/transactions", routeTemplates);
+        Assert.Contains("api/v1/transaction-groups", routeTemplates);
         Assert.Contains("api/v1/financial-summary", routeTemplates);
         Assert.Contains("api/v1/dashboard", routeTemplates);
     }

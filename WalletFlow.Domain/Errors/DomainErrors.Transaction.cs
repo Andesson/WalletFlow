@@ -13,4 +13,6 @@ public sealed class TransactionErrors : DomainError
         new("Transaction.NotExists", "A transação não existe.");
     public static readonly TransactionErrors NotCreated =
         new("Transaction.NotCreated", "Erro ao salvar a transação.");
+    public static readonly TransactionErrors DateRequired =
+        new("Transaction.DateRequired", "A data da transação é obrigatória.");
 }

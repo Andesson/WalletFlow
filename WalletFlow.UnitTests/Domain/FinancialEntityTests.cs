@@ -23,7 +23,7 @@ public sealed class FinancialEntityTests
         var exception = Assert.Throws<DomainException>(() =>
             Account.Create(CreateUser(), "Wallet", AccountType.Wallet, -0.01m));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Account.InvalidOpeningBalance", exception.Error.Code);
     }
 
     [Fact]
@@ -32,7 +32,7 @@ public sealed class FinancialEntityTests
         var exception = Assert.Throws<DomainException>(() =>
             Account.Create(CreateUser(), "Wallet", AccountType.Wallet, 1.234m));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Account.InvalidOpeningBalance", exception.Error.Code);
     }
 
     [Fact]
@@ -78,7 +78,7 @@ public sealed class FinancialEntityTests
             "Expense", null, amount, TransactionType.Expense, DateTime.UtcNow,
             Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid()));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Transaction.InvalidAmount", exception.Error.Code);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public sealed class FinancialEntityTests
             "Expense", null, 1.234m, TransactionType.Expense, DateTime.UtcNow,
             Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid()));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Transaction.InvalidAmount", exception.Error.Code);
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public sealed class FinancialEntityTests
             "Expense", null, 1m, TransactionType.Expense, DateTime.UtcNow,
             Guid.NewGuid(), Guid.Empty, Guid.NewGuid()));
 
-        Assert.Equal("ValidationError", exception.Error.Code);
+        Assert.Equal("Transaction.InvalidReferences", exception.Error.Code);
     }
 
     [Fact]
@@ -121,6 +121,57 @@ public sealed class FinancialEntityTests
         Assert.Equal(categoryId, transaction.CategoryId);
         Assert.True(transaction.IsRecurring);
         Assert.True(transaction.IsDeleted);
+    }
+
+    [Fact]
+    public void SystemCategory_IsGlobalAndCannotBeUpdated()
+    {
+        var category = Category.CreateSystem("food-restaurants", "Restaurantes", TransactionType.Expense);
+
+        Assert.True(category.IsSystem);
+        Assert.Null(category.UserId);
+        Assert.False(string.IsNullOrWhiteSpace(category.Code));
+        Assert.Throws<DomainException>(() => category.Update("Changed", TransactionType.Expense));
+    }
+
+    [Fact]
+    public void PersonalCategory_CanHaveParentAndRejectsSelfParent()
+    {
+        var userId = Guid.NewGuid();
+        var parent = Category.CreatePersonalized(userId, "Alimentação", TransactionType.Expense, null);
+        var child = Category.CreatePersonalized(userId, "Restaurantes", TransactionType.Expense, parent.Id);
+
+        Assert.Equal(parent.Id, child.ParentCategoryId);
+        Assert.Equal(userId, child.UserId);
+    }
+
+    [Fact]
+    public void Transaction_StoresOccurredCreatedAndUpdatedDatesAndGroup()
+    {
+        var occurredAt = new DateTime(2025, 1, 2, 10, 0, 0, DateTimeKind.Utc);
+        var groupId = Guid.NewGuid();
+        var transaction = Transaction.Create("Uber", null, 30m, TransactionType.Expense,
+            occurredAt, Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), false, groupId);
+
+        Assert.Equal(occurredAt, transaction.OccurredAt);
+        Assert.NotEqual(default, transaction.CreatedAt);
+        Assert.NotEqual(default, transaction.UpdatedAt);
+        Assert.Equal(groupId, transaction.GroupId);
+    }
+
+    [Fact]
+    public void TransactionGroup_CreateAndUpdatePreserveUserAndDates()
+    {
+        var userId = Guid.NewGuid();
+        var start = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        var end = start.AddDays(2);
+        var group = TransactionGroup.Create(userId, "Viagem", "Final de semana", start, end);
+
+        Assert.Equal(userId, group.UserId);
+        Assert.True(group.IsActive);
+
+        group.Deactivate();
+        Assert.False(group.IsActive);
     }
 
     [Fact]

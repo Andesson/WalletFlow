@@ -5,6 +5,7 @@ using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Persistence.DbContext;
 using WalletFlow.Infrastructure.Persistence.Repositories;
 using WalletFlow.Infrastructure.Persistence.Repositories.Authentication;
+using WalletFlow.Infrastructure.Persistence.Seed;
 
 namespace WalletFlow.Infrastructure;
 
@@ -23,6 +24,7 @@ public static class InfrastructureDependencyInjection
         services.AddScoped<IAccountRepository, AccountRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<ITransactionRepository, TransactionRepository>();
+        services.AddScoped<ITransactionGroupRepository, TransactionGroupRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
         services.AddScoped<ITokenService, JwtTokenService>();
@@ -35,5 +37,6 @@ public static class InfrastructureDependencyInjection
         using var scope = services.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         dbContext.Database.Migrate();
+        CategorySeed.SeedAsync(dbContext).GetAwaiter().GetResult();
     }
 }

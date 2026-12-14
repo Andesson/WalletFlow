@@ -15,6 +15,9 @@ public sealed class TransactionConfiguration : IEntityTypeConfiguration<Transact
         builder.Property(transaction => transaction.Amount).HasColumnType("decimal(18,2)").IsRequired();
         builder.Property(transaction => transaction.Type).IsRequired();
         builder.Property(transaction => transaction.Date).IsRequired();
+        builder.Property(transaction => transaction.OccurredAt).IsRequired();
+        builder.Property(transaction => transaction.CreatedAt).IsRequired();
+        builder.Property(transaction => transaction.UpdatedAt).IsRequired();
         builder.Property(transaction => transaction.IsRecurring).HasDefaultValue(false);
         builder.Property(transaction => transaction.IsDeleted).HasDefaultValue(false);
         builder.Property(transaction => transaction.UserId).IsRequired();
@@ -24,8 +27,11 @@ public sealed class TransactionConfiguration : IEntityTypeConfiguration<Transact
             .HasForeignKey(transaction => transaction.AccountId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(transaction => transaction.Category).WithMany()
             .HasForeignKey(transaction => transaction.CategoryId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasIndex(transaction => new { transaction.UserId, transaction.Date });
+        builder.HasIndex(transaction => new { transaction.UserId, transaction.OccurredAt });
         builder.HasIndex(transaction => transaction.AccountId);
+        builder.HasOne<TransactionGroup>().WithMany()
+            .HasForeignKey(transaction => transaction.GroupId).OnDelete(DeleteBehavior.SetNull);
         builder.HasIndex(transaction => transaction.CategoryId);
+        builder.HasIndex(transaction => transaction.GroupId);
     }
 }

@@ -16,7 +16,7 @@ public sealed class TransactionController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> Create(CreateTransactionRequest request, CancellationToken ct)
     {
         var result = await mediator.Send(new CreateTransactionCommand(request.Title, request.Description,
-            request.Amount, request.Type, request.Date, request.AccountId, request.CategoryId, request.IsRecurring), ct);
+            request.Amount, request.Type, request.Date, request.AccountId, request.CategoryId, request.IsRecurring, request.GroupId), ct);
         return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
     }
 
@@ -28,10 +28,11 @@ public sealed class TransactionController(IMediator mediator) : ControllerBase
         [FromQuery] int? type,
         [FromQuery] Guid? categoryId,
         [FromQuery] Guid? accountId,
+        [FromQuery] Guid? groupId,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
         CancellationToken ct = default) =>
-        Ok(await mediator.Send(new GetTransactionsQuery(from, to, type, categoryId, accountId, page, pageSize), ct));
+        Ok(await mediator.Send(new GetTransactionsQuery(from, to, type, categoryId, accountId, page, pageSize, groupId), ct));
 
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(TransactionResponse), StatusCodes.Status200OK)]
@@ -42,7 +43,7 @@ public sealed class TransactionController(IMediator mediator) : ControllerBase
     [ProducesResponseType(typeof(TransactionResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> Update(Guid id, UpdateTransactionRequest request, CancellationToken ct) =>
         Ok(await mediator.Send(new UpdateTransactionCommand(id, request.Title, request.Description,
-            request.Amount, request.Type, request.Date, request.AccountId, request.CategoryId, request.IsRecurring), ct));
+            request.Amount, request.Type, request.Date, request.AccountId, request.CategoryId, request.IsRecurring, request.GroupId), ct));
 
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

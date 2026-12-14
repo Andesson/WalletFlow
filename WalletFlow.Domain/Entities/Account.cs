@@ -31,7 +31,7 @@ public sealed class Account
     public static Account Create(User user, string name, AccountType type, decimal openingBalance)
     {
         if (user is null)
-            throw new DomainException(new DomainError.ValidationError("Usuário inválido."));
+            throw new DomainException(FinancialErrors.InvalidUser);
         Validate(name, type, openingBalance);
         return new Account(Guid.NewGuid(), user, name.Trim(), type, openingBalance);
     }
@@ -48,11 +48,11 @@ public sealed class Account
     private static void Validate(string name, AccountType type, decimal openingBalance)
     {
         if (string.IsNullOrWhiteSpace(name) || name.Trim().Length > 100)
-            throw new DomainException(new DomainError.ValidationError("O nome da conta deve conter entre 1 e 100 caracteres."));
+            throw new DomainException(FinancialErrors.InvalidAccountName);
         if (!Enum.IsDefined(type))
-            throw new DomainException(new DomainError.ValidationError("Tipo de conta inválido."));
+            throw new DomainException(FinancialErrors.InvalidAccountType);
         if (openingBalance < 0 || openingBalance > 9999999999999999.99m ||
             decimal.Round(openingBalance, 2) != openingBalance)
-            throw new DomainException(new DomainError.ValidationError("O saldo inicial deve ser positivo e compatível com a precisão monetária."));
+            throw new DomainException(FinancialErrors.InvalidOpeningBalance);
     }
 }

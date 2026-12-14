@@ -13,6 +13,10 @@ namespace WalletFlow.Infrastructure.Persistence.Configurations
             builder.ToTable("Users");
             builder.HasKey(u => u.Id);
 
+            builder.Property(u => u.Id)
+                .HasColumnType("char(36)")
+                .HasCharSet("ascii");
+
             builder.Property(u => u.Name)
                    .IsRequired()
                    .HasMaxLength(200);
