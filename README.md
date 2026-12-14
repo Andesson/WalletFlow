@@ -24,8 +24,7 @@ WalletFlow
 ├── WalletFlow.API
 ├── WalletFlow.Application
 ├── WalletFlow.Domain
-├── WalletFlow.Infrastructure
-└── WalletFlow.CrossCutting
+└── WalletFlow.Infrastructure
 ```
 
 ### Principais conceitos

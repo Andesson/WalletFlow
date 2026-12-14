@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Persistence.DbContext;
 using WalletFlow.Infrastructure.Persistence.Repositories;

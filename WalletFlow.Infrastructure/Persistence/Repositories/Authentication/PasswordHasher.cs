@@ -1,4 +1,4 @@
-﻿using WalletFlow.Domain.Repositories;
+﻿using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.ValueObjects;
 
 namespace WalletFlow.Infrastructure.Persistence.Repositories.Authentication;

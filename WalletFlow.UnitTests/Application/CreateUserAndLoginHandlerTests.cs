@@ -5,6 +5,7 @@ using WalletFlow.Application.Handlers;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
+using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.ValueObjects;
 
 namespace WalletFlow.UnitTests.Application;

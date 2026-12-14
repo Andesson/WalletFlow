@@ -8,6 +8,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using WalletFlow.API.DependencyInjection;
 using WalletFlow.Application;
+using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure;
 using WalletFlow.Infrastructure.Persistence.DbContext;

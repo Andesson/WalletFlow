@@ -4,8 +4,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.Entities;
-using WalletFlow.Domain.Repositories;
 using WalletFlow.Infrastructure.Configuration;
 
 namespace WalletFlow.Infrastructure.Persistence.Repositories.Authentication;

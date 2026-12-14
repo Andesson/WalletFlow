@@ -8,14 +8,14 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.10" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.10" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.22.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\WalletFlow.Application\WalletFlow.Application.csproj" />
     <ProjectReference Include="..\WalletFlow.Domain\WalletFlow.Domain.csproj" />
-    <ProjectReference Include="..\WalletFlow.CrossCutting\WalletFlow.CrossCutting.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
