@@ -2,8 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WalletFlow.Application.Commands;
-using WalletFlow.Application.Features;
+using WalletFlow.Application.Features.Users;
 
 namespace WalletFlow.API.Controllers.Users;
 

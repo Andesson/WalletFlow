@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using MediatR;
 
-namespace WalletFlow.Application.Commands
+namespace WalletFlow.Application.Features.Auth
 {
     [ExcludeFromCodeCoverage]
     public sealed record AuthCommand(

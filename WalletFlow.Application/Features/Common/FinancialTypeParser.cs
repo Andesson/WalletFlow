@@ -1,7 +1,7 @@
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Errors;
 
-namespace WalletFlow.Application.Features;
+namespace WalletFlow.Application.Features.Common;
 
 public static class FinancialTypeParser
 {

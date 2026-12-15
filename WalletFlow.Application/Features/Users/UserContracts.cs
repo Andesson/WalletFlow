@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using MediatR;
 
-namespace WalletFlow.Application.Features;
+namespace WalletFlow.Application.Features.Users;
 
 [ExcludeFromCodeCoverage]
 public sealed record UserCreatedResponse(Guid Id);

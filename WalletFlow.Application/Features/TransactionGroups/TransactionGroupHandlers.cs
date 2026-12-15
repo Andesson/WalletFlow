@@ -1,11 +1,12 @@
 using MediatR;
+using WalletFlow.Application.Features.Transactions;
 using WalletFlow.Application.Interfaces;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 
-namespace WalletFlow.Application.Features;
+namespace WalletFlow.Application.Features.TransactionGroups;
 
 public sealed class CreateTransactionGroupHandler(
     ICurrentUserService currentUser,

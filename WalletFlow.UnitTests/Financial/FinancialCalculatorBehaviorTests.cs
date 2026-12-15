@@ -1,4 +1,4 @@
-using WalletFlow.Application.Features;
+using WalletFlow.Application.Features.Financial;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.ValueObjects;

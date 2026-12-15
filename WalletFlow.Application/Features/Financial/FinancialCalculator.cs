@@ -1,7 +1,7 @@
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;
 
-namespace WalletFlow.Application.Features;
+namespace WalletFlow.Application.Features.Financial;
 
 public static class FinancialCalculator
 {

@@ -5,7 +5,7 @@ using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Domain.ValueObjects;
 
-namespace WalletFlow.Application.Features;
+namespace WalletFlow.Application.Features.Users;
 
 public sealed class GetCurrentUserHandler(ICurrentUserService currentUser, IUserRepository users)
     : IRequestHandler<GetCurrentUserQuery, UserProfileResponse>

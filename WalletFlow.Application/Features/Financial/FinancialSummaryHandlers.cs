@@ -3,7 +3,7 @@ using WalletFlow.Application.Interfaces;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 
-namespace WalletFlow.Application.Features;
+namespace WalletFlow.Application.Features.Financial;
 
 public sealed class FinancialSummaryHandler(
     ICurrentUserService currentUser,

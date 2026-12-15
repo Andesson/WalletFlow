@@ -1,5 +1,6 @@
 using Moq;
-using WalletFlow.Application.Features;
+using WalletFlow.Application.Features.Accounts;
+using WalletFlow.Application.Features.Categories;
 using WalletFlow.Application.Interfaces;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;

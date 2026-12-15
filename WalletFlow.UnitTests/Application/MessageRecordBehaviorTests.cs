@@ -1,4 +1,5 @@
-using WalletFlow.Application.Features;
+using WalletFlow.Application.Features.Categories;
+using WalletFlow.Application.Features.Transactions;
 using WalletFlow.Domain.Enums;
 
 namespace WalletFlow.UnitTests.Application;

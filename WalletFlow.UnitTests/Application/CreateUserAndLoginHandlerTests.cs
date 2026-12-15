@@ -1,7 +1,6 @@
 using Moq;
-using WalletFlow.Application;
-using WalletFlow.Application.Commands;
-using WalletFlow.Application.Handlers;
+using WalletFlow.Application.Features.Auth;
+using WalletFlow.Application.Features.Users;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
