@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WalletFlow.API.Requests;
-using WalletFlow.Application.Features;
+using WalletFlow.Application.Features.Transactions;
 
 namespace WalletFlow.API.Controllers;
 

@@ -1,7 +1,5 @@
 using Moq;
-using WalletFlow.Application.Commands;
-using WalletFlow.Application.Handlers;
-using WalletFlow.Application.Validators;
+using WalletFlow.Application.Features.Accounts.Legacy;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Errors;

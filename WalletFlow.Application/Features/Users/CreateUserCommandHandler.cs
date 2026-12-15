@@ -1,12 +1,11 @@
 using MediatR;
-using WalletFlow.Application.Commands;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.ValueObjects;
 
-namespace WalletFlow.Application.Handlers;
+namespace WalletFlow.Application.Features.Users;
 
 public sealed class CreateUserCommandHandler
     : IRequestHandler<CreateUserCommand, Guid>

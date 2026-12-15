@@ -1,11 +1,10 @@
 ﻿using MediatR;
-using WalletFlow.Application.Commands;
 using WalletFlow.Application.Interfaces.Services;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Domain.ValueObjects;
 
-namespace WalletFlow.Application.Handlers;
+namespace WalletFlow.Application.Features.Auth;
 
 public sealed class AuthCommandHandler(
     IUserRepository _userRepository,

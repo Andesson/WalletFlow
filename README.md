@@ -41,6 +41,28 @@ WalletFlow
 * Value Objects
 * Domain Events
 
+### Organização da camada Application
+
+Os casos de uso e seus contratos ficam agrupados por funcionalidade:
+
+```text
+WalletFlow.Application
+├── Features
+│   ├── Accounts
+│   ├── Auth
+│   ├── Categories
+│   ├── Common
+│   ├── Financial
+│   ├── Transactions
+│   ├── TransactionGroups
+│   └── Users
+├── Interfaces
+└── DependencyInjection.cs
+```
+
+Cada feature contém seus handlers e contratos; `Accounts/Legacy` mantém
+o fluxo antigo de criação de conta separado do caso de uso atual.
+
 ## 🔐 Autenticação
 
 A API utiliza **JWT (JSON Web Token)** para autenticação.

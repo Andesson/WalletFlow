@@ -1,12 +1,11 @@
 using MediatR;
-using WalletFlow.Application.Commands;
 using WalletFlow.Domain.Entities;
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Errors;
 using WalletFlow.Domain.Repositories;
 using WalletFlow.Domain.ValueObjects;
 
-namespace WalletFlow.Application.Handlers
+namespace WalletFlow.Application.Features.Accounts.Legacy
 {
     public class CreateAccountCommandHandler(
         IUserRepository userRepository,

@@ -1,9 +1,8 @@
 using FluentValidation;
-using WalletFlow.Application.Commands;
 using WalletFlow.Domain.Enums;
 using WalletFlow.Domain.Errors;
 
-namespace WalletFlow.Application.Validators;
+namespace WalletFlow.Application.Features.Accounts.Legacy;
 
 public sealed class CreateAccountCommandValidator : AbstractValidator<CreateAccountCommand>
 {
